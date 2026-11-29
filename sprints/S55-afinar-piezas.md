@@ -310,6 +310,18 @@ kepika). La cintura del original cae más alta que la línea del cinturón:
 el bajo baja 4 cm en HD (`HEM_HD`, no en los tops cortos, `bottom` < 0),
 por detrás del cinturón. El hombre ya sale con él; la mujer se repite.
 
+Tanda B de la mujer (bajo viejo): extras (pinchos, perlas, gafas, flor,
+monedas) en su sitio, el top corto de `lolomg` corto. Las mangas largas
+(`lmental`, `camisa`, `wabbit`) se abren algo más en la muñeca que hoy: pasan
+por encima de los brazales del original (lo juzga el dueño).
+
+**Pausa (2026-11-29, 10:15):** el Ally se apagó a media tanda A del hombre
+(perdida). Para seguir: `cd ~/codigo/capturas/s55/ropa && setsid nohup
+./s55b.sh > s55b.log 2>&1 < /dev/null &` (el hombre en dos pasadas, luego
+la mujer otra vez con `HEM_HD`; ~3 h por pasada), revisar con
+`grid.py <coach> <png> <prendas>` y hacer las hojas con
+`sheet2.py s55b 1 "arriba" <las 26>`.
+
 - [ ] `torso_squire`
 - [ ] `torso_camisa`
 - [ ] `torso_locion`
