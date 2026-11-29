@@ -340,7 +340,21 @@ el arriba, ahora más largo, tapa la faja verde del pantalón (hoy se ve por
 encima): camisa por fuera; si se quiere la faja a la vista, el arriba de
 sedforme sin `HEM_HD`.
 
-Pendiente: el repaso del dueño.
+**El dueño:** «el cinturón verde [del] hombre se ve mal»; el largo del
+arriba le da igual. Era el nudo de la faja: un `patch` redondo pintado
+cara a cara (caras de ~1 cm), en dientes de sierra, y con el arriba largo
+tapando la faja, una mancha suelta. Arreglado:
+
+- **Bordes de color nítidos** para lo que no son franjas (`patches`,
+  frente, lados, frente abierto): `sharpen()` en `hd_garment.py` parte cada
+  arista donde la receta cambia de color (bisección a lo largo de ella) y
+  une los dos puntos de cada cara; así ninguna cara cruza la línea.
+- `torso_sedforme` con `"hem_hd": 0` (`garments.json`; el bajo HD por
+  prenda): la faja queda a la vista.
+- El nudo, en `pants_sedforme`, tres círculos que bajan y se estrechan (una
+  punta colgando de la faja) en vez de uno redondo; también cambia la de 5k.
+
+Hojas rehechas (`01`–`04`). Pendiente: el repaso del dueño.
 
 ### S55c — Al build y al combate
 
