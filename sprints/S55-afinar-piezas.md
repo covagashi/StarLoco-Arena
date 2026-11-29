@@ -236,7 +236,7 @@ vértices con peso de mano, valles rellenos, sin piel atravesando.
 Siguiente al volver: la prenda 4 (otra de las 104; orden por decidir con el
 dueño) y pasar `hd_garment.py` al build cuando el método quede fijo.
 
-## Mini sprints: todas las prendas del tirón (2026-11-28)
+## Mini sprints: todas las prendas del tirón (2026-11-28; desde el 29, dos trajes para la demo y el resto como expansión)
 
 El dueño: «crea mini sprints de hacerlo todo con todas las prendas, un
 check list ya me vale. para que tu lo hagas del tirón y yo solo te diga que
@@ -299,9 +299,47 @@ Hecho (2026-11-29):
 - La falda de `skirt_superjefe` (en la lista de pantalones) es `kind:
   skirt`: va con las faldas (S55e), que necesitan su método.
 
-### S55b — Arriba (26)
+### S55b — Los dos trajes de la demo (2026-11-29)
 
-En dos pasadas de 13 por coach (si una falla no cae todo). Primera vista,
+El dueño, al ver que una pasada de 13 prendas son ~3 h: «al ser una demo,
+hagamos solo 2 sets […] y que el resto sea como expansión si el juego se
+vuelve medio famoso». Los dos trajes: **kepika** (ya aprobado) y
+**sedforme** (rojo, frente abierto, puños dorados: contrasta con el
+marrón). Solo arriba, pantalón y botas: la falda y la marca de esos sets
+necesitan su método (E4, E5) y quedan fuera. En la demo, las demás 98
+prendas se ocultan hasta la expansión (no conviven la ropa nueva y la de
+hoy).
+
+Una pasada por coach (`~/codigo/capturas/s55/ropa/s55b.sh`): las tres de
+sedforme y el arriba kepika otra vez con `HEM_HD` (el bajo 4 cm más abajo:
+quita la franja de barriga que el dueño vio en kepika).
+
+- [ ] `torso_sedforme`
+- [ ] `pants_sedforme`
+- [ ] `boots_sedforme`
+- [ ] `torso_kepika` con `HEM_HD` (pantalón y botas kepika, como están)
+- [ ] hojas en `~/codigo/capturas/s55/s55b/`
+
+### S55c — Al build y al combate
+
+- [ ] `hd_garment.py` a `godot/tools/blender/characters/` y `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
+- [ ] en la demo, solo las prendas de los dos trajes en la tienda / el armario (las demás, ocultas, no borradas)
+- [ ] las seis prendas del combate (5k): las de hoy con lo aprendido (cuello, sisa, pesos de piernas, el bajo) o reducidas de estas
+- [ ] smokes y `check.py` en verde
+- [ ] la hoja de las 167 piezas rígidas (paso 6 del plan) para que el dueño diga cuáles se rehacen
+
+## Expansión: el resto de prendas (si el juego tira)
+
+Fuera de la demo (2026-11-29). El método es el de S55a–b; cada pasada de
+13 prendas, ~3 h por coach con el equipo ocupado. **Más rápido** antes de
+empezar: exportar el cuerpo posado una vez y que cada prenda diga qué caras
+oculta (hoy, 13 copias de 37 MB: ~23 min por pasada), y guardar el original
+ya preparado (esqueleto, pesos, máscara: ~25 min por pasada) para las
+pasadas siguientes del mismo coach.
+
+### E1 — Arriba (26)
+
+Primer intento (2026-11-29), en pasadas de 13 por coach. Primera vista,
 la mujer (tanda A): colores, franjas, mangas largas y el frente de
 `alamodaken` bien; las manchas de `delantal` y `gelatina` son los `patches`
 de la receta. **Fallo de todas:** el dobladillo quedaba sobre el cinturón,
@@ -315,12 +353,11 @@ monedas) en su sitio, el top corto de `lolomg` corto. Las mangas largas
 (`lmental`, `camisa`, `wabbit`) se abren algo más en la muñeca que hoy: pasan
 por encima de los brazales del original (lo juzga el dueño).
 
-**Pausa (2026-11-29, 10:15):** el Ally se apagó a media tanda A del hombre
-(perdida). Para seguir: `cd ~/codigo/capturas/s55/ropa && setsid nohup
-./s55b.sh > s55b.log 2>&1 < /dev/null &` (el hombre en dos pasadas, luego
-la mujer otra vez con `HEM_HD`; ~3 h por pasada), revisar con
-`grid.py <coach> <png> <prendas>` y hacer las hojas con
-`sheet2.py s55b 1 "arriba" <las 26>`.
+El Ally se apagó a media tanda A del hombre (perdida) y la demo pasó a
+dos trajes: las 26 de la mujer quedan hechas con el bajo viejo en
+`~/codigo/capturas/s55/ropa/r/coach_7001-torso_*` (prueba, no valen: falta
+`HEM_HD`). Para seguir algún día: una pasada de 13 por coach con
+`run.sh <coach> <prendas>`, ~3 h con el Ally ocupado (ver «Más rápido» abajo).
 
 - [ ] `torso_squire`
 - [ ] `torso_camisa`
@@ -349,7 +386,7 @@ la mujer otra vez con `HEM_HD`; ~3 h por pasada), revisar con
 - [ ] `torso_nuboso`
 - [ ] `torso_zar`
 
-### S55c — Pantalones (20)
+### E2 — Pantalones (20)
 
 - [ ] `pants_grilembore`
 - [ ] `pants_bombachos`
@@ -372,7 +409,7 @@ la mujer otra vez con `HEM_HD`; ~3 h por pasada), revisar con
 - [ ] `pants_lolomg`
 - [ ] `skirt_superjefe`
 
-### S55d — Botas (27)
+### E3 — Botas (27)
 
 - [ ] `boots_squire`
 - [ ] `boots_botines`
@@ -402,7 +439,7 @@ la mujer otra vez con `HEM_HD`; ~3 h por pasada), revisar con
 - [ ] `boots_nubosas`
 - [ ] `boots_zar`
 
-### S55e — Faldas (18)
+### E4 — Faldas (18)
 
 Método nuevo: la falda de 5k es un tubo desde la cintura, no la piel (la
 receta `skirt()`); en HD, el tubo a la medida del original, sus caderas y
@@ -429,7 +466,7 @@ y los pesos de cadera a medio muslo como la de 5k.
 - [ ] `skirt_nuboso`
 - [ ] `skirt_lolomg`
 
-### S55f — Marcas / tatuajes (13)
+### E5 — Marcas / tatuajes (13)
 
 Método nuevo: un emblema sobre la piel (`mark()` en `coach_garment.py`); en
 HD, la piel del original alrededor del punto, a 3 mm, con el emblema.
@@ -449,9 +486,3 @@ HD, la piel del original alrededor del punto, a 3 mm, con el emblema.
 - [ ] `mark_feather`
 - [ ] `mark_lolomg`
 
-### S55g — Al build y al combate
-
-- [ ] `hd_garment.py` a `godot/tools/blender/characters/` y `build.py` (las imágenes de los menús con estas prendas; sello por prenda)
-- [ ] las prendas del combate (5k): las de hoy con lo aprendido (cuello, sisa, pesos de piernas) o reducidas de estas
-- [ ] smokes y `check.py` en verde
-- [ ] la hoja de las 167 piezas rígidas (paso 6 del plan) para que el dueño diga cuáles se rehacen
