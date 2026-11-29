@@ -314,11 +314,33 @@ Una pasada por coach (`~/codigo/capturas/s55/ropa/s55b.sh`): las tres de
 sedforme y el arriba kepika otra vez con `HEM_HD` (el bajo 4 cm más abajo:
 quita la franja de barriga que el dueño vio en kepika).
 
-- [ ] `torso_sedforme`
-- [ ] `pants_sedforme`
-- [ ] `boots_sedforme`
-- [ ] `torso_kepika` con `HEM_HD` (pantalón y botas kepika, como están)
-- [ ] hojas en `~/codigo/capturas/s55/s55b/`
+- [x] `torso_sedforme`
+- [x] `pants_sedforme`
+- [x] `boots_sedforme`
+- [x] `torso_kepika` con `HEM_HD` (pantalón y botas kepika, como están)
+- [x] hojas en `~/codigo/capturas/s55/s55b/`
+
+Hecho (2026-11-29). Con el Ally libre, una pasada de cuatro prendas son
+~1 min por coach (con el juego abierto eran horas: el equipo iba
+estrangulado). Arreglado antes de enseñarlo, en `hd_garment.py`:
+
+- **La tela con grosor** (`THICK`, 2,5 mm hacia dentro, mismos colores): de
+  una sola capa, se veía negro su revés donde la vista pasa por encima del
+  borde; en el hombre, una mancha oscura en el cuello (el escote de delante
+  cae 4 cm más bajo que el de la espalda y se veía el revés de esta) y
+  rayas en la sisa. El borde para la comprobación en la pose se guarda
+  antes de engrosar (`RIM`).
+- **El puño, con un corte limpio** a lo largo del brazo (pintado por cara
+  salía en dientes de sierra).
+
+Hojas: `~/codigo/capturas/s55/s55b/01`–`02` (cada prenda sola, hoy | nueva),
+`03-set_kepika.png` y `04-set_sedforme.png` (el traje entero puesto;
+`sets.sh`). Lo que veo: el bajo ya tapa la barriga en los dos; en sedforme
+el arriba, ahora más largo, tapa la faja verde del pantalón (hoy se ve por
+encima): camisa por fuera; si se quiere la faja a la vista, el arriba de
+sedforme sin `HEM_HD`.
+
+Pendiente: el repaso del dueño.
 
 ### S55c — Al build y al combate
 
