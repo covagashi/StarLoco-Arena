@@ -257,12 +257,58 @@ Para 101 prendas: posar el original una vez por coach y hacer todas las
 prendas de un tipo en esa misma pasada, cada una con su propio cuerpo
 oculto (sus máscaras no se suman entre prendas de un mismo tipo).
 
-- [ ] `hd_garment.py`: una pasada, muchas prendas del mismo tipo, cada una con su `<prenda>_body.glb`
-- [ ] el renderizador: cada prenda con su cuerpo (`--static=` por pares)
-- [ ] `sheet.py`: página de varias prendas (hoy | nueva × mujer, hombre)
-- [ ] repetir el traje kepika con el nuevo camino y que salga igual
+- [x] `hd_garment.py`: una pasada, muchas prendas del mismo tipo, cada una con su `<prenda>_body.glb`
+- [x] el renderizador: cada prenda con su cuerpo (`--static=` por pares)
+- [x] `sheet.py`: página de varias prendas (hoy | nueva × mujer, hombre)
+- [x] repetir el traje kepika con el nuevo camino y que salga igual
+
+Hecho (2026-11-29):
+
+- **Lo que tapa cada prenda va en memoria** (`HIDE`), no como máscara en el
+  original: con 26 máscaras sobre 676k vértices cada paso del depsgraph las
+  evaluaría todas. Tras posar, cada prenda exporta su cuerpo
+  (`<prenda>_body.glb`, el original sin lo que esa prenda oculta, también lo
+  que asoma en la pose) y `<coach>.glb` sigue saliendo con lo de todas.
+- **Lo que faltaba de las recetas** en el camino HD (estaba en
+  `coach_garment.py` y no en `hd_garment.py`): el abullonado (`puff`, y sus
+  bordes como cortes), la bolsa y el vuelo del pantalón (`bag`, `flare`), el
+  puño de la bota (`cuff`), el color de manga y su puño (`sleeve_col`,
+  `cuff` del arriba) y el frente abierto (`open`). La holgura base sigue
+  siendo la de HD (`EASE`, 6 mm), no la de la receta de 5k; lo demás se
+  suma encima. `SMOOTH` por defecto 60 (lo aprobado).
+- `run.sh`: «hoy» se pinta una vez con todas las piezas; «nueva», una por
+  prenda con su cuerpo; cada una compuesta en `r/<coach>-<prenda>-{now,new}.png`.
+  Pintado con `gamescope --backend headless` (la GPU del Ally): ~200 s por
+  prenda en vez de ~360 s con xvfb (casi todo es leer el cuerpo de 37 MB).
+- `sheet2.py <mini> <n> "<título>" g1,g2,…`: páginas de pantalla con dos
+  prendas, cada una en una fila: mujer hoy | mujer nueva | hombre hoy |
+  hombre nueva, recortadas a la zona de la prenda.
+- Tiempos por fase en el log (`[tick] time …`).
+- **Kepika de nuevo:** arriba y pantalón dan las mismas cifras que los
+  aprobados (caras, piel tapada, lo que asoma); la bota cambia un poco
+  porque ahora lleva su `cuff` (1,2 cm de vuelo arriba de la caña).
+- Lento con el Ally ocupado (un juego abierto, 6 núcleos): Blender en un
+  núcleo tardó ~75 min para tres prendas de la mujer.
+- **Más rápido por prenda:** el hueso que manda en cada vértice y el BVH
+  del original, una vez para todas (antes, por prenda); la comprobación de
+  piel atravesada (`penetration`, 1,35 M de rayos, solo un número en el
+  log) solo con `PEN=1`. De ~11 a ~4 min por prenda; posar y preparar el
+  original siguen en ~25 min por pasada, pintar ~1 min por prenda.
+- Hoja: `~/codigo/capturas/s55/s55a/01-…`, `02-boots_kepika.png`: el traje
+  sale como el aprobado (cada prenda sola sobre su cuerpo).
+- La falda de `skirt_superjefe` (en la lista de pantalones) es `kind:
+  skirt`: va con las faldas (S55e), que necesitan su método.
 
 ### S55b — Arriba (26)
+
+En dos pasadas de 13 por coach (si una falla no cae todo). Primera vista,
+la mujer (tanda A): colores, franjas, mangas largas y el frente de
+`alamodaken` bien; las manchas de `delantal` y `gelatina` son los `patches`
+de la receta. **Fallo de todas:** el dobladillo quedaba sobre el cinturón,
+con una franja de barriga (la de hoy llega a él; lo mismo que se vio en
+kepika). La cintura del original cae más alta que la línea del cinturón:
+el bajo baja 4 cm en HD (`HEM_HD`, no en los tops cortos, `bottom` < 0),
+por detrás del cinturón. El hombre ya sale con él; la mujer se repite.
 
 - [ ] `torso_squire`
 - [ ] `torso_camisa`
