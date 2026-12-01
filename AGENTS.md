@@ -125,6 +125,11 @@ go run ./cmd/seedaccount --login test --password test123
 
 ## Art: from source to game (from `godot/`)
 
+Everything a build or the owner's work needs lives **in this repository**,
+in a folder named for what it is (never a sprint number). Throwaway output —
+captures, review sheets, renders, reels — goes to `~/codigo/temp/`; never
+create folders anywhere else outside the repo.
+
 The client's own art (M7) is code and small data under `godot/art/`; what
 the tools build from it (`out/` folders: GLBs, textures) is git-ignored and
 rebuilt with **one command**:
@@ -146,9 +151,8 @@ python3 -I tools/art/check.py              # the checks alone
   On a fresh clone `--show` first runs one `godot --import`.
 - Needs `node` with the kiln and loom skills (`KILN`/`LOOM`), `blender`
   (`BLENDER`), `godot` (`GODOT`) and, for the figures, the owner's Meshy
-  originals (`PIPPOP_MESHY`, default `~/codigo/capturas/s35/meshy`; they live
-  in the homelab art repository, not in git: too big, and no LFS). Without
-  them the figures already built are kept.
+  originals, in git under `godot/art/characters/originals/` (`hd/` the
+  coaches' full ones; `PIPPOP_MESHY` / `PIPPOP_MESHY_HD` override them).
 - **Every new source folder or font goes in `godot/art/CREDITS.md`** with who
   made it and on what terms; the checks fail otherwise.
 - The only client build is the web one, published on itch.io (S51; no

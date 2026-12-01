@@ -3,7 +3,7 @@
 ## screen-sized frame pages <out>-<shape>.png (owner: no tall strips).
 ##
 ##   tools/fx/vfx_sheet.sh <out prefix> [vfx_sheet.gd args…]
-##   e.g. tools/fx/vfx_sheet.sh ~/codigo/capturas/s37/vfx
+##   e.g. tools/fx/vfx_sheet.sh ~/codigo/temp/s37/vfx
 ##
 ## Without $DISPLAY it runs under gamescope (headless) or xvfb. Needs ffmpeg and python3 + PIL.
 set -euo pipefail

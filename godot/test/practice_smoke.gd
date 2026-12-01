@@ -6,7 +6,7 @@ extends "res://test/world_smoke.gd"
 ## the bubble covers neither it, the foe nor our fighter:
 ##
 ##   godot --path godot -s test/practice_smoke.gd -- [--lang=fr] [--skip-at=N] [--shot-dir=D]
-##   godot/tools/seeded_smoke.sh practice_smoke "--shot-dir=$HOME/codigo/capturas/s52"
+##   godot/tools/seeded_smoke.sh practice_smoke "--shot-dir=$HOME/codigo/temp/s52"
 ##
 ## 0. no lesson pages before the fight any more; 1. placement: a free start
 ## cell blinks, three pages; we place there; 2. Listo blinks; we press it;

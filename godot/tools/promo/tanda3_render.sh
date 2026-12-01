@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # S35b-marketing, tanda 3: every render the posts need, into $T3_RAW
-# (default ~/codigo/marketing/_fuentes/raw3). Then tanda3.py composes them.
+# (default ~/codigo/temp/marketing/_fuentes/raw3). Then tanda3.py composes them.
 #   tools/promo/tanda3_render.sh [step …]   (before 30 31 32 33 34 35 36 38; none = all)
 # Run from godot/. The game's GLBs are only read; the "before" builds go
 # to $T3_RAW/before (old meshy_fighter.py from git, or options taken out).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-RAW=${T3_RAW:-$HOME/codigo/marketing/_fuentes/raw3}
+RAW=${T3_RAW:-$HOME/codigo/temp/marketing/_fuentes/raw3}
 M=$HOME/codigo/capturas/s35/meshy
 CH=tools/blender/characters
 OUTG=art/characters/out

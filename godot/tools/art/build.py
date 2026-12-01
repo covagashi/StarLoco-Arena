@@ -36,9 +36,9 @@ or a one-piece rebuild with --only never leaves an output stale.
 
 Tools (PATH or env): node + KILN / LOOM (default ~/.claude/skills/kiln and
 ~/.claude/skills/loom, MIT), BLENDER, GODOT, PIPPOP_MESHY (the owner's Meshy
-originals, default ~/codigo/capturas/s35/meshy; outside git, see
-art/CREDITS.md), PIPPOP_MESHY_HD (the full originals a figure's "hd_src"
-names, default ~/codigo/capturas/s47/meshy-hd). A figure whose original is
+originals, default art/characters/originals, see art/CREDITS.md),
+PIPPOP_MESHY_HD (the full originals a figure's "hd_src" names, default
+art/characters/originals/hd). A figure whose original is
 missing is skipped with a warning; the build still fails if its GLB is
 missing too. A figure with "hd_src" also needs pymeshlab in Blender's
 Python (meshy_fighter.py --reduce=clean).
@@ -59,6 +59,9 @@ ART = os.path.join(GODOT, "art")
 BLENDER_TOOLS = os.path.join(GODOT, "tools", "blender")
 CHAR_TOOLS = os.path.join(BLENDER_TOOLS, "characters")
 STAMP = ".build.json"
+# The owner's Meshy originals, in git since 2026-12-01: <src>.glb, and hd/ the
+# coaches' full ones.
+ORIGINALS = os.path.join(ART, "characters", "originals")
 HOME = os.path.expanduser("~")
 # Generators a kit's looms read, run before them (inputs, command).
 PRE = {"arena1": [(["glyphs.py", "../fonts/NotoSansTagalog-Regular.ttf"], ["python3", "glyphs.py"])]}
@@ -315,13 +318,20 @@ def build_garments(a):
 
 def hd_original(name):
     """The full original a figure's "hd_src" names: PIPPOP_MESHY_HD/<name>.glb
-    (the coaches' 676k), else the Meshy folder of that name in PIPPOP_MESHY
+    (the coaches' 676k), else the Meshy original of that name in PIPPOP_MESHY
     (S54: a fighter's own original, 16-21k, is already its full one)."""
-    hd = os.path.join(os.path.expanduser(os.environ.get("PIPPOP_MESHY_HD", "~/codigo/capturas/s47/meshy-hd")), name + ".glb")
+    hd = os.path.join(meshy_hd_dir(), name + ".glb")
     if os.path.exists(hd):
         return hd
-    meshy = os.path.expanduser(os.environ.get("PIPPOP_MESHY", "~/codigo/capturas/s35/meshy"))
-    return os.path.join(meshy, name, name + ".glb")
+    return os.path.join(meshy_dir(), name + ".glb")
+
+
+def meshy_dir():
+    return os.path.expanduser(os.environ.get("PIPPOP_MESHY", ORIGINALS))
+
+
+def meshy_hd_dir():
+    return os.path.expanduser(os.environ.get("PIPPOP_MESHY_HD", os.path.join(ORIGINALS, "hd")))
 
 
 def build_figures(names, a):
@@ -329,7 +339,7 @@ def build_figures(names, a):
     out = os.path.join(d, "out")
     with open(os.path.join(d, "figures.json")) as f:
         figs = json.load(f)["figures"]
-    meshy = os.path.expanduser(os.environ.get("PIPPOP_MESHY", "~/codigo/capturas/s35/meshy"))
+    meshy = meshy_dir()
     st = Stamp(d)
     libs = [os.path.join(CHAR_TOOLS, f) for f in FIGURE_LIBS if os.path.exists(os.path.join(CHAR_TOOLS, f))]
     blender = os.environ.get("BLENDER") or shutil.which("blender")
@@ -342,7 +352,7 @@ def build_figures(names, a):
         inputs = [script, *libs]
         extra = json.dumps(fig, sort_keys=True)
         if "src" in fig:
-            src = os.path.join(meshy, fig["src"], fig["src"] + ".glb")
+            src = os.path.join(meshy, fig["src"] + ".glb")
             if not os.path.exists(src):
                 log(f"warning: {name}: no original at {src} (PIPPOP_MESHY), kept as built")
                 continue

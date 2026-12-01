@@ -5,7 +5,7 @@
 ##
 ##   tools/reel/make_reel.sh <replay.slr> <out.mp4> [render args…]
 ##   e.g. tools/reel/make_reel.sh ~/.local/share/godot/app_userdata/StarLoco\ Arena/replays/x.slr \
-##        ~/codigo/capturas/s11/reel.mp4 --speed=1.5 --hud=banner
+##        ~/codigo/temp/s11/reel.mp4 --speed=1.5 --hud=banner
 ##
 ## No display needed: without $DISPLAY it runs under gamescope (headless) or xvfb. Needs ffmpeg.
 ## A fight is recorded with tools/reel/record.gd (AI vs AI) or in the game.

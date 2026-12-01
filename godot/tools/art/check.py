@@ -247,10 +247,10 @@ def check_portrait(r, d, name):
 def stale_figure(name, fig):
     """True if build.py would rebuild the figure (its original present)."""
     d = os.path.join(ART, "characters")
-    meshy = os.path.expanduser(os.environ.get("PIPPOP_MESHY", "~/codigo/capturas/s35/meshy"))
+    meshy = build.meshy_dir()
     extra = json.dumps(fig, sort_keys=True)
     if "src" in fig:
-        src = os.path.join(meshy, fig["src"], fig["src"] + ".glb")
+        src = os.path.join(meshy, fig["src"] + ".glb")
         if not os.path.exists(src):
             return False   # can't tell without the original: kept as built
         extra += f"|{os.path.getsize(src)}"

@@ -5,8 +5,8 @@ tag, ink title, top text clear of the app buttons.
 
     python3 -I tools/promo/tanda3.py [post …]     (30 … 38; none = all)
 
-RAW (renders) = $T3_RAW or ~/codigo/marketing/_fuentes/raw3
-OUT (posts)   = $T3_OUT or ~/codigo/marketing/tanda-3
+RAW (renders) = $T3_RAW or ~/codigo/temp/marketing/_fuentes/raw3
+OUT (posts)   = $T3_OUT or ~/codigo/temp/marketing/tanda-3
 """
 import json
 import math
@@ -18,8 +18,8 @@ import tempfile
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
-RAW = os.environ.get("T3_RAW", os.path.expanduser("~/codigo/marketing/_fuentes/raw3")) + "/"
-OUT = os.environ.get("T3_OUT", os.path.expanduser("~/codigo/marketing/tanda-3")) + "/"
+RAW = os.environ.get("T3_RAW", os.path.expanduser("~/codigo/temp/marketing/_fuentes/raw3")) + "/"
+OUT = os.environ.get("T3_OUT", os.path.expanduser("~/codigo/temp/marketing/tanda-3")) + "/"
 BOLD = "/usr/share/fonts/lato-fonts/Lato-Black.ttf"
 REG = "/usr/share/fonts/lato-fonts/Lato-Bold.ttf"
 MONO = "/usr/share/fonts/adobe-source-code-pro-fonts/SourceCodePro-Regular.otf"
