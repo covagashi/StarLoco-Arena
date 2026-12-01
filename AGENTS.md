@@ -153,6 +153,8 @@ python3 -I tools/art/check.py              # the checks alone
   (`BLENDER`), `godot` (`GODOT`) and, for the figures, the owner's Meshy
   originals, in git under `godot/art/characters/originals/` (`hd/` the
   coaches' full ones; `PIPPOP_MESHY` / `PIPPOP_MESHY_HD` override them).
+  The built figures (`characters/out/*.glb`, masks, coach portraits) are in
+  git too, so a clone plays without Blender; the arena kits' `out/` is not.
 - **Every new source folder or font goes in `godot/art/CREDITS.md`** with who
   made it and on what terms; the checks fail otherwise.
 - The only client build is the web one, published on itch.io (S51; no

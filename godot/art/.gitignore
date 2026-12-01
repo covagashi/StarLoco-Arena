@@ -1,2 +1,9 @@
 # loom/kiln/vex outputs: regenerated from the sources
-**/out/
+**/out/*
+# except the 3D figures the game ships (2026-12-01): rebuilding them takes
+# Blender + MeshLab and minutes per figure, so the 5k results live in git.
+# hd/ (posed full originals, ~80 MB) and the previews stay out.
+!characters/out/*.glb
+!characters/out/*_mask.*
+!characters/out/portraits/
+!characters/out/.build.json
