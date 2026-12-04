@@ -397,6 +397,9 @@ Probé también a pegar al costado lo que sobresale bajo la axila: apenas
 movía nada y aplastaba los cuernos de la mujer; fuera. Hojas rehechas en
 `~/codigo/temp/garments/sheets/s55b/`.
 
+El dueño: «aún veo marca sin pintar en la axila, pero déjalo estar, al ser
+una demo». S55b cerrado; la marca queda para la expansión.
+
 ### S55c — Al build y al combate
 
 - [x] `hd_garment.py` a `godot/tools/blender/characters/` (2026-12-04)
