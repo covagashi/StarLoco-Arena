@@ -85,10 +85,10 @@
   },
   "banner_flame": {
    "rect": [
-    408,
+    383,
     584,
-    384,
-    1165
+    409,
+    1187
    ],
    "slot": "weapon"
   },
@@ -137,246 +137,21 @@
    ],
    "slot": "weapon"
   },
-  "boots_alucard": {
-   "rect": [
-    638,
-    1593,
-    529,
-    280
-   ],
-   "slot": "boots"
-  },
-  "boots_aplastacampis": {
-   "rect": [
-    638,
-    1617,
-    529,
-    253
-   ],
-   "slot": "boots"
-  },
-  "boots_babuchas": {
-   "rect": [
-    638,
-    1710,
-    529,
-    159
-   ],
-   "slot": "boots"
-  },
-  "boots_botalabaza": {
-   "rect": [
-    622,
-    1605,
-    560,
-    268
-   ],
-   "slot": "boots"
-  },
-  "boots_botines": {
-   "rect": [
-    638,
-    1630,
-    529,
-    240
-   ],
-   "slot": "boots"
-  },
-  "boots_campeon": {
-   "rect": [
-    613,
-    1605,
-    554,
-    268
-   ],
-   "slot": "boots"
-  },
-  "boots_campierrele": {
-   "rect": [
-    613,
-    1605,
-    554,
-    268
-   ],
-   "slot": "boots"
-  },
-  "boots_claveteadas": {
-   "rect": [
-    638,
-    1605,
-    529,
-    267
-   ],
-   "slot": "boots"
-  },
-  "boots_danadas": {
-   "rect": [
-    638,
-    1630,
-    529,
-    240
-   ],
-   "slot": "boots"
-  },
-  "boots_gelatina": {
-   "rect": [
-    628,
-    1616,
-    548,
-    259
-   ],
-   "slot": "boots"
-  },
-  "boots_grilembore": {
-   "rect": [
-    636,
-    1690,
-    530,
-    182
-   ],
-   "slot": "boots"
-  },
-  "boots_jalabol": {
-   "rect": [
-    638,
-    1605,
-    529,
-    265
-   ],
-   "slot": "boots"
-  },
-  "boots_jalabotas": {
-   "rect": [
-    638,
-    1617,
-    529,
-    253
-   ],
-   "slot": "boots"
-  },
   "boots_kepika": {
    "rect": [
     597,
-    1568,
-    583,
-    305
-   ],
-   "slot": "boots"
-  },
-  "boots_lenosas": {
-   "rect": [
-    636,
-    1679,
-    533,
-    192
-   ],
-   "slot": "boots"
-  },
-  "boots_lmental": {
-   "rect": [
-    638,
-    1605,
-    529,
-    266
-   ],
-   "slot": "boots"
-  },
-  "boots_nubosas": {
-   "rect": [
-    627,
-    1603,
-    550,
-    269
-   ],
-   "slot": "boots"
-  },
-  "boots_pio": {
-   "rect": [
-    632,
-    1654,
-    538,
-    221
-   ],
-   "slot": "boots"
-  },
-  "boots_rompedoras": {
-   "rect": [
-    638,
-    1605,
-    529,
-    265
-   ],
-   "slot": "boots"
-  },
-  "boots_salteadorillo": {
-   "rect": [
-    638,
-    1643,
-    529,
-    227
+    1576,
+    590,
+    279
    ],
    "slot": "boots"
   },
   "boots_sedforme": {
    "rect": [
-    637,
-    1605,
-    530,
-    268
-   ],
-   "slot": "boots"
-  },
-  "boots_squire": {
-   "rect": [
-    638,
-    1617,
-    529,
-    253
-   ],
-   "slot": "boots"
-  },
-  "boots_stasis": {
-   "rect": [
-    634,
-    1604,
-    536,
-    272
-   ],
-   "slot": "boots"
-  },
-  "boots_superjefe": {
-   "rect": [
-    633,
-    1614,
-    538,
-    262
-   ],
-   "slot": "boots"
-  },
-  "boots_wabbit": {
-   "rect": [
-    624,
-    1698,
-    554,
-    179
-   ],
-   "slot": "boots"
-  },
-  "boots_wonejo": {
-   "rect": [
-    628,
-    1698,
-    551,
-    177
-   ],
-   "slot": "boots"
-  },
-  "boots_zar": {
-   "rect": [
-    638,
-    1605,
-    529,
-    265
+    647,
+    1623,
+    510,
+    232
    ],
    "slot": "boots"
   },
@@ -499,10 +274,10 @@
   },
   "cape_alucard": {
    "rect": [
-    712,
+    711,
     922,
     295,
-    522
+    521
    ],
    "slot": "cape"
   },
@@ -511,43 +286,43 @@
     688,
     970,
     348,
-    430
+    428
    ],
    "slot": "cape"
   },
   "cape_campierrele": {
    "rect": [
     693,
-    897,
+    895,
     336,
-    537
+    536
    ],
    "slot": "cape"
   },
   "cape_champion": {
    "rect": [
     693,
-    897,
+    896,
     336,
-    538
+    536
    ],
    "slot": "cape"
   },
   "cape_ciguador": {
    "rect": [
-    700,
-    955,
-    313,
-    503
+    699,
+    956,
+    314,
+    500
    ],
    "slot": "cape"
   },
   "cape_cloud": {
    "rect": [
     723,
-    898,
+    896,
     310,
-    497
+    496
    ],
    "slot": "cape"
   },
@@ -565,52 +340,52 @@
     735,
     1026,
     245,
-    374
+    376
    ],
    "slot": "cape"
   },
   "cape_kepika": {
    "rect": [
-    686,
+    676,
     1026,
-    372,
-    393
+    382,
+    395
    ],
    "slot": "cape"
   },
   "cape_krono": {
    "rect": [
-    704,
+    705,
     1026,
-    301,
-    410
+    300,
+    414
    ],
    "slot": "cape"
   },
   "cape_profion": {
    "rect": [
-    741,
-    914,
-    236,
-    523
+    743,
+    915,
+    234,
+    527
    ],
    "slot": "cape"
   },
   "cape_redbird": {
    "rect": [
-    708,
+    709,
     875,
-    310,
-    526
+    309,
+    530
    ],
    "slot": "cape"
   },
   "cape_rompedor": {
    "rect": [
-    705,
+    706,
     1026,
     300,
-    377
+    378
    ],
    "slot": "cape"
   },
@@ -628,7 +403,7 @@
     704,
     1026,
     302,
-    378
+    377
    ],
    "slot": "cape"
   },
@@ -761,9 +536,9 @@
   "hat_jelly": {
    "rect": [
     665,
-    436,
+    443,
     449,
-    432
+    426
    ],
    "slot": "hat"
   },
@@ -911,255 +686,21 @@
    ],
    "slot": "hat"
   },
-  "mark_claws": {
-   "rect": [
-    964,
-    1274,
-    53,
-    109
-   ],
-   "slot": "mark"
-  },
-  "mark_feather": {
-   "rect": [
-    630,
-    1170,
-    26,
-    68
-   ],
-   "slot": "mark"
-  },
-  "mark_jalatranki": {
-   "rect": [
-    714,
-    969,
-    64,
-    91
-   ],
-   "slot": "mark"
-  },
-  "mark_keltos": {
-   "rect": [
-    988,
-    984,
-    55,
-    82
-   ],
-   "slot": "mark"
-  },
-  "mark_kepika": {
-   "rect": [
-    1074,
-    1177,
-    44,
-    79
-   ],
-   "slot": "mark"
-  },
-  "mark_lolomg": {
-   "rect": [
-    731,
-    1305,
-    38,
-    100
-   ],
-   "slot": "mark"
-  },
-  "mark_mill": {
-   "rect": [
-    988,
-    974,
-    58,
-    106
-   ],
-   "slot": "mark"
-  },
-  "mark_salteadorillo": {
-   "rect": [
-    711,
-    985,
-    65,
-    82
-   ],
-   "slot": "mark"
-  },
-  "mark_scars": {
-   "rect": [
-    795,
-    931,
-    140,
-    174
-   ],
-   "slot": "mark"
-  },
-  "pants_alucard": {
-   "rect": [
-    687,
-    1177,
-    417,
-    588
-   ],
-   "slot": "pants"
-  },
-  "pants_bombachos": {
-   "rect": [
-    687,
-    1176,
-    366,
-    343
-   ],
-   "slot": "pants"
-  },
-  "pants_escudero": {
-   "rect": [
-    685,
-    1176,
-    421,
-    589
-   ],
-   "slot": "pants"
-  },
-  "pants_gelatina": {
-   "rect": [
-    666,
-    1168,
-    431,
-    505
-   ],
-   "slot": "pants"
-  },
-  "pants_greguescos": {
-   "rect": [
-    685,
-    1176,
-    421,
-    589
-   ],
-   "slot": "pants"
-  },
-  "pants_grilembore": {
-   "rect": [
-    661,
-    1176,
-    471,
-    604
-   ],
-   "slot": "pants"
-  },
-  "pants_jalabol": {
-   "rect": [
-    706,
-    1176,
-    331,
-    271
-   ],
-   "slot": "pants"
-  },
-  "pants_jalatranki": {
-   "rect": [
-    657,
-    1176,
-    475,
-    613
-   ],
-   "slot": "pants"
-  },
   "pants_kepika": {
    "rect": [
-    604,
-    1176,
-    556,
-    574
-   ],
-   "slot": "pants"
-  },
-  "pants_ladilla": {
-   "rect": [
-    658,
-    1176,
-    475,
-    610
-   ],
-   "slot": "pants"
-  },
-  "pants_lmental": {
-   "rect": [
-    685,
-    1176,
-    405,
-    490
-   ],
-   "slot": "pants"
-  },
-  "pants_lolomg": {
-   "rect": [
-    661,
-    1176,
-    471,
-    604
-   ],
-   "slot": "pants"
-  },
-  "pants_rezina": {
-   "rect": [
-    687,
-    1177,
-    417,
-    588
-   ],
-   "slot": "pants"
-  },
-  "pants_rompedor": {
-   "rect": [
-    685,
-    1176,
-    421,
-    589
-   ],
-   "slot": "pants"
-  },
-  "pants_salteadorillo": {
-   "rect": [
-    656,
-    1176,
-    480,
-    606
+    600,
+    1153,
+    564,
+    598
    ],
    "slot": "pants"
   },
   "pants_sedforme": {
    "rect": [
-    685,
-    1176,
-    407,
-    536
-   ],
-   "slot": "pants"
-  },
-  "pants_superjefe": {
-   "rect": [
-    682,
-    1453,
-    427,
-    314
-   ],
-   "slot": "pants"
-  },
-  "pants_tribuno": {
-   "rect": [
-    687,
-    1177,
-    417,
-    588
-   ],
-   "slot": "pants"
-  },
-  "pants_wabbit": {
-   "rect": [
-    688,
-    1177,
-    415,
-    587
+    692,
+    1154,
+    392,
+    545
    ],
    "slot": "pants"
   },
@@ -1343,177 +884,6 @@
    ],
    "slot": "shoulders"
   },
-  "skirt_alucard": {
-   "rect": [
-    703,
-    1180,
-    330,
-    343
-   ],
-   "slot": "skirt"
-  },
-  "skirt_campeon": {
-   "rect": [
-    703,
-    1180,
-    340,
-    158
-   ],
-   "slot": "skirt"
-  },
-  "skirt_campierrele": {
-   "rect": [
-    703,
-    1180,
-    340,
-    158
-   ],
-   "slot": "skirt"
-  },
-  "skirt_dentada": {
-   "rect": [
-    659,
-    1180,
-    424,
-    240
-   ],
-   "slot": "skirt"
-  },
-  "skirt_gobkool": {
-   "rect": [
-    665,
-    1180,
-    412,
-    256
-   ],
-   "slot": "skirt"
-  },
-  "skirt_gosbaster": {
-   "rect": [
-    745,
-    1140,
-    247,
-    128
-   ],
-   "slot": "skirt"
-  },
-  "skirt_jalabol": {
-   "rect": [
-    745,
-    1176,
-    247,
-    76
-   ],
-   "slot": "skirt"
-  },
-  "skirt_kamas": {
-   "rect": [
-    745,
-    1173,
-    248,
-    81
-   ],
-   "slot": "skirt"
-  },
-  "skirt_kepika": {
-   "rect": [
-    665,
-    1180,
-    415,
-    300
-   ],
-   "slot": "skirt"
-  },
-  "skirt_lolomg": {
-   "rect": [
-    745,
-    1180,
-    247,
-    218
-   ],
-   "slot": "skirt"
-  },
-  "skirt_nuboso": {
-   "rect": [
-    734,
-    1177,
-    266,
-    73
-   ],
-   "slot": "skirt"
-  },
-  "skirt_pano": {
-   "rect": [
-    677,
-    1180,
-    387,
-    226
-   ],
-   "slot": "skirt"
-  },
-  "skirt_sedforme": {
-   "rect": [
-    668,
-    1180,
-    406,
-    237
-   ],
-   "slot": "skirt"
-  },
-  "skirt_sudario": {
-   "rect": [
-    668,
-    1180,
-    406,
-    240
-   ],
-   "slot": "skirt"
-  },
-  "skirt_superjefe": {
-   "rect": [
-    730,
-    1174,
-    282,
-    168
-   ],
-   "slot": "skirt"
-  },
-  "skirt_tribuno": {
-   "rect": [
-    674,
-    1180,
-    394,
-    256
-   ],
-   "slot": "skirt"
-  },
-  "skirt_viento": {
-   "rect": [
-    630,
-    1180,
-    481,
-    246
-   ],
-   "slot": "skirt"
-  },
-  "skirt_wabbit_tail": {
-   "rect": [
-    746,
-    1180,
-    246,
-    45
-   ],
-   "slot": "skirt"
-  },
-  "skirt_wonejo": {
-   "rect": [
-    745,
-    1180,
-    248,
-    57
-   ],
-   "slot": "skirt"
-  },
   "staff_breaker": {
    "rect": [
     543,
@@ -1523,237 +893,21 @@
    ],
    "slot": "weapon"
   },
-  "torso_alamodaken": {
-   "rect": [
-    758,
-    901,
-    220,
-    286
-   ],
-   "slot": "torso"
-  },
-  "torso_camisa": {
-   "rect": [
-    608,
-    893,
-    525,
-    423
-   ],
-   "slot": "torso"
-  },
-  "torso_delantal": {
-   "rect": [
-    758,
-    901,
-    219,
-    286
-   ],
-   "slot": "torso"
-  },
-  "torso_gelatina": {
-   "rect": [
-    750,
-    894,
-    252,
-    292
-   ],
-   "slot": "torso"
-  },
-  "torso_gosbaster": {
-   "rect": [
-    752,
-    874,
-    231,
-    312
-   ],
-   "slot": "torso"
-  },
-  "torso_grilembore": {
-   "rect": [
-    609,
-    896,
-    523,
-    425
-   ],
-   "slot": "torso"
-  },
-  "torso_guerra": {
-   "rect": [
-    678,
-    892,
-    403,
-    293
-   ],
-   "slot": "torso"
-  },
-  "torso_jalabol": {
-   "rect": [
-    707,
-    896,
-    343,
-    291
-   ],
-   "slot": "torso"
-  },
-  "torso_jalatranki": {
-   "rect": [
-    689,
-    893,
-    378,
-    293
-   ],
-   "slot": "torso"
-  },
-  "torso_joroba": {
-   "rect": [
-    624,
-    893,
-    499,
-    364
-   ],
-   "slot": "torso"
-  },
-  "torso_justa": {
-   "rect": [
-    759,
-    902,
-    217,
-    285
-   ],
-   "slot": "torso"
-  },
-  "torso_kamas": {
-   "rect": [
-    751,
-    894,
-    247,
-    292
-   ],
-   "slot": "torso"
-  },
   "torso_kepika": {
    "rect": [
-    662,
-    832,
-    442,
-    354
-   ],
-   "slot": "torso"
-  },
-  "torso_lenosa": {
-   "rect": [
-    752,
-    894,
-    231,
-    292
-   ],
-   "slot": "torso"
-  },
-  "torso_lmental": {
-   "rect": [
-    612,
-    896,
-    518,
-    418
-   ],
-   "slot": "torso"
-  },
-  "torso_locion": {
-   "rect": [
-    710,
-    896,
-    335,
-    291
-   ],
-   "slot": "torso"
-  },
-  "torso_lolomg": {
-   "rect": [
-    737,
-    901,
-    289,
-    185
-   ],
-   "slot": "torso"
-  },
-  "torso_nuboso": {
-   "rect": [
-    692,
-    891,
-    369,
-    295
-   ],
-   "slot": "torso"
-  },
-  "torso_rompedora": {
-   "rect": [
-    755,
-    898,
-    225,
-    288
-   ],
-   "slot": "torso"
-  },
-  "torso_samara": {
-   "rect": [
-    771,
-    896,
-    210,
-    210
+    654,
+    787,
+    460,
+    415
    ],
    "slot": "torso"
   },
   "torso_sedforme": {
    "rect": [
-    711,
-    896,
-    333,
-    291
-   ],
-   "slot": "torso"
-  },
-  "torso_squire": {
-   "rect": [
-    707,
-    896,
-    343,
-    377
-   ],
-   "slot": "torso"
-  },
-  "torso_superjefe": {
-   "rect": [
-    750,
-    870,
-    235,
-    315
-   ],
-   "slot": "torso"
-  },
-  "torso_wabbit": {
-   "rect": [
-    608,
-    898,
-    525,
-    431
-   ],
-   "slot": "torso"
-  },
-  "torso_wonejo": {
-   "rect": [
-    777,
-    901,
-    200,
-    203
-   ],
-   "slot": "torso"
-  },
-  "torso_zar": {
-   "rect": [
-    753,
-    622,
-    230,
-    564
+    715,
+    906,
+    326,
+    262
    ],
    "slot": "torso"
   }

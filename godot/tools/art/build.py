@@ -23,9 +23,13 @@ Run from godot/. The steps, in order (each skips what is up to date):
 5b. garments: the coach's clothes that bend (art/equipment/garments.json),
              made from each coach figure in Blender (coach_garment.py).
 5c. portraits: the menus' picture of each coach (S54): its full original
-             posed in the menu stance (coach_hd_pose.py, out/hd/), then
-             rendered in layers, the body and every piece it can wear
-             (tools/art/coach_portrait.gd, under xvfb: out/portraits/).
+             posed in the menu stance (coach_hd_pose.py, out/hd/), the
+             demo's garments made from it (S55c: hd_garment.py, garments.json
+             "_demo", out/hd/garments/; their fight copies replace the 5k
+             ones in equipment/out/garments/), then rendered in layers, the body
+             and every piece it can wear (tools/art/coach_portrait.gd, under
+             xvfb: out/portraits/). The garments the demo does not show are
+             listed for the server (server/content/cards/hidden.json).
 6. checks:   tools/art/check.py on everything (names, scale, pivots,
              budgets, weight, credits). A failed check fails the build.
 
@@ -285,6 +289,43 @@ def garments_hash(fig):
                   os.path.join(HERE, "mark_emblems.py"), os.path.join(ART, "characters", "out", fig + ".glb"), *parts)
 
 
+SERVER_CARDS = os.path.normpath(os.path.join(GODOT, "..", "server", "content", "cards"))
+HIDDEN_DOC = ("S55c: the coach cards nothing offers for now (shops, draws, picks, rewards, starter cards): "
+              "the garments the demo does not show (godot/art/equipment/garments.json \"_demo\"). "
+              "Written by godot/tools/art/build.py equipment; a coach that owns one keeps it.")
+
+
+def demo_garments():
+    with open(os.path.join(EQUIPMENT, "garments.json")) as f:
+        return json.load(f).get("_demo", [])
+
+
+def hidden_cards_json():
+    """server/content/cards/hidden.json as it should be: every coach card whose
+    piece is a garment the demo does not show."""
+    with open(os.path.join(EQUIPMENT, "garments.json")) as f:
+        g = json.load(f)
+    garments = {k for k in g if not k.startswith("_")}
+    demo = set(g.get("_demo", []))
+    with open(os.path.join(EQUIPMENT, "pieces.json")) as f:
+        coach = json.load(f)["coach"]
+    ids = sorted(int(c) for c, p in coach.items() if p in garments and p not in demo)
+    return json.dumps({"_doc": HIDDEN_DOC, "cards": ids}, indent=1) + "\n"
+
+
+def write_hidden_cards(a):
+    path = os.path.join(SERVER_CARDS, "hidden.json")
+    want = hidden_cards_json()
+    have = open(path).read() if os.path.exists(path) else ""
+    if have != want:
+        if a.dry_run:
+            log("stale: server/content/cards/hidden.json")
+            return
+        with open(path, "w") as f:
+            f.write(want)
+        log("[build] server/content/cards/hidden.json written")
+
+
 def build_garments(a):
     """S35c: the coach's garments, made from each coach figure
     (coach_garment.py), so after the figures."""
@@ -437,7 +478,7 @@ def build_portraits(a):
     libs = [os.path.join(CHAR_TOOLS, f) for f in FIGURE_LIBS if os.path.exists(os.path.join(CHAR_TOOLS, f))]
     script = os.path.join(HERE, "coach_portrait.gd")
     shaders = [os.path.join(GODOT, "src", "anims", f) for f in
-               ("toon.gd", "toon.gdshader", "toon.gdshaderinc", "toon_cut.gdshader", "toon_outline.gdshader", "fighter3d.gd")]
+               ("toon.gd", "toon.gdshader", "toon.gdshaderinc", "toon_cut.gdshader", "toon_two.gdshader", "toon_outline.gdshader", "fighter3d.gd")]
     for c in GARMENT_FIGS:
         fig = figs[c]
         glb = os.path.join(out, c + ".glb")
@@ -458,9 +499,41 @@ def build_portraits(a):
             run([blender, "-b", "--python-exit-code", "1", "-P", pose, "--", hd, glb, mask, posed, *opts],
                 GODOT, f"posed original of {c}")
             st.set("hdpose:" + c, h)
+        # S55c: the demo's garments, made from the full original
+        gdir = os.path.join(out, "hd", "garments", c)
+        demo = demo_garments()
+        with open(os.path.join(EQUIPMENT, "garments.json")) as f:
+            recipes = json.load(f)
+        extras = sorted({e["model"] for g in demo for e in recipes[g].get("extras", [])})
+        hg = digest(glb, mask, pose, *libs, os.path.join(CHAR_TOOLS, "hd_garment.py"),
+                    os.path.join(CHAR_TOOLS, "coach_garment.py"),
+                    *[os.path.join(CHAR_TOOLS, "..", "clothing", f) for f in ("garment.py", "_bpyx.py")],
+                    *[os.path.join(EQUIPMENT, "out", "models", m + ".glb") for m in extras],
+                    extra=f"{os.path.getsize(hd)}|{opts}|{json.dumps([recipes[g] for g in demo], sort_keys=True)}|{demo}")
+        if demo and (a.force or not st.fresh("hdgarments:" + c, hg) or not os.path.isdir(gdir)):
+            if a.dry_run:
+                log(f"stale: the demo's garments of {c}")
+                continue
+            if os.path.isdir(gdir):
+                shutil.rmtree(gdir)
+            os.makedirs(gdir)
+            run([blender, "-b", "--python-exit-code", "1", "-P", os.path.join(CHAR_TOOLS, "hd_garment.py"), "--",
+                 hd, glb, mask, os.path.join(gdir, c + ".glb"), *demo, *opts], GODOT, f"the demo's garments of {c}")
+            os.remove(os.path.join(gdir, c + ".glb"))   # the original without what they all hide: unused here
+            st.set("hdgarments:" + c, hg)
+        # and the fight's copies (hd_garment.py's <garment>_5k.glb) over the
+        # 5k ones coach_garment.py made of the demo's garments
+        for g in demo:
+            src = os.path.join(gdir, g + "_5k.glb")
+            dst = os.path.join(EQUIPMENT, "out", "garments", c, g + ".glb")
+            if os.path.exists(src) and os.path.isdir(os.path.dirname(dst)) and \
+                    (not os.path.exists(dst) or open(src, "rb").read() != open(dst, "rb").read()):
+                shutil.copyfile(src, dst)
+                log(f"[build] {g} ({c}): the fight's copy of the demo's garment")
         pieces = tree_files(os.path.join(EQUIPMENT, "out", "models")) + \
-            tree_files(os.path.join(EQUIPMENT, "out", "garments", c))
-        h = digest(posed, glb, script, *shaders, os.path.join(EQUIPMENT, "pieces.json"), *pieces,
+            tree_files(os.path.join(EQUIPMENT, "out", "garments", c)) + tree_files(gdir)
+        h = digest(posed, glb, script, *shaders, os.path.join(EQUIPMENT, "pieces.json"),
+                   os.path.join(EQUIPMENT, "garments.json"), *pieces,
                    extra=str(PORTRAIT_FRAMES))
         dest = os.path.join(out, "portraits")
         if not a.force and st.fresh("portrait:" + c, h) and os.path.isdir(os.path.join(dest, c)):
@@ -474,7 +547,7 @@ def build_portraits(a):
         for fr in PORTRAIT_FRAMES:
             run(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", godot_cmd(), "--path", GODOT,
                  "-s", "tools/art/coach_portrait.gd", "--", f"--coach={c}", f"--hd={posed}",
-                 f"--out={dest}", f"--frame={fr}"], GODOT, f"portraits of {c} ({fr})")
+                 f"--out={dest}", f"--frame={fr}", f"--garments={gdir}"], GODOT, f"portraits of {c} ({fr})")
         st.set("portrait:" + c, h)
 
 
@@ -545,6 +618,8 @@ def main():
         build_equipment(a, kiln)
     if sel_figs:
         build_figures(set(sel_figs) if a.only else set(), a)
+    if sel_equipment:
+        write_hidden_cards(a)
     if sel_equipment or set(sel_figs) & set(GARMENT_FIGS):
         build_garments(a)
         build_portraits(a)

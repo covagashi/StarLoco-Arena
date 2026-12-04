@@ -6,7 +6,7 @@ extends SceneTree
 ##
 ##   xvfb-run -a godot --path godot -s tools/art/coach_portrait.gd -- \
 ##       --coach=coach_7001 --hd=<posed.glb> --out=<dir> [--frame=whole|thigh] [--px=900]
-##       [--pieces=all|<piece>,<piece>]
+##       [--pieces=all|<piece>,<piece>] [--garments=<dir>]
 ##
 ## Writes into <dir>/<coach>/<frame>/:
 ##   body_lit.webp    the body's colour, unlit, with its ink
@@ -17,6 +17,11 @@ extends SceneTree
 ##   index.json       the canvas, each layer's rect in it, the foot point, the
 ##                    tint's reference brightness (as coach_masks.py measures)
 ## CoachPortrait (src/ui/coach_portrait.gd) puts them back together and tints.
+##
+## S55: with --garments=<dir> (tools/blender/characters/hd_garment.py's out),
+## a piece with <dir>/<piece>.glb is that garment made from the full original,
+## posed already: lit alone, then cut where <dir>/<piece>_body.glb (the
+## original without the skin that garment hides) stands in front of it.
 
 const Fighter3D := preload("res://src/anims/fighter3d.gd")
 const Toon := preload("res://src/anims/toon.gd")
@@ -68,6 +73,7 @@ func _run() -> void:
 	var frame := "whole"
 	var px := 900.0
 	var only := "all"
+	var garments := ""
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		if kv.size() < 2:
@@ -79,6 +85,7 @@ func _run() -> void:
 			"frame": frame = kv[1]
 			"px": px = float(kv[1])
 			"pieces": only = kv[1]
+			"garments": garments = kv[1]
 	var dir := out.path_join(coach).path_join(frame)
 	DirAccess.make_dir_recursive_absolute(dir)
 	var path := "res://art/" + Fighter3D.MODEL_DIR % coach
@@ -160,6 +167,12 @@ func _run() -> void:
 		if slot != "":
 			slot_of[table[card]] = slot
 	var want: Array = slot_of.keys() if only == "all" else Array(only.split(","))
+	# S55c: a garment the demo does not show (garments.json "_demo") is never
+	# worn, so it has no layer
+	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/equipment/garments.json"))
+	var demo: Array = recipes.get("_demo", [])
+	if only == "all":
+		want = want.filter(func(p): return not recipes.has(p) or p in demo)
 	want.sort()
 	var pieces := {}
 	for piece in want:
@@ -167,6 +180,15 @@ func _run() -> void:
 			print("[coach_portrait] unknown piece ", piece)
 			continue
 		var slot: String = slot_of[piece]
+		var hd_g: String = garments.path_join(piece + ".glb") if garments != "" else ""
+		if hd_g != "" and FileAccess.file_exists(hd_g):
+			var img = await _garment(model, hd_g, garments.path_join(piece + "_body.glb"), white, black)
+			if img == null:
+				continue
+			var rg = _save(img, dir, piece, false)
+			if rg != null:
+				pieces[piece] = {"slot": slot, "rect": rg}
+			continue
 		_f.equip(slot, piece)
 		var nodes := _worn_meshes(slot)
 		if nodes.is_empty():
@@ -197,6 +219,38 @@ func _run() -> void:
 	print("[coach_portrait] %s %s: %d pieces in %d ms, canvas %dx%d" % [coach, frame, pieces.size(),
 		Time.get_ticks_msec() - t0, _vp.size.x, _vp.size.y])
 	quit(0)
+
+
+## A garment made from the original (S55): lit alone, then a matte with its
+## own body (the original without what it hides) in black in front of it.
+func _garment(model: Node3D, path: String, body_path: String, white: Material, black: Material):
+	var docs := []
+	for p in [path, body_path]:
+		var d := GLTFDocument.new()
+		var st := GLTFState.new()
+		if d.append_from_file(p, st) != OK:
+			print("[coach_portrait] can't read ", p)
+			return null
+		var n: Node3D = d.generate_scene(st)
+		model.add_sibling(n)
+		n.transform = model.transform
+		docs.append(n)
+	var g: Node3D = docs[0]
+	var body: Node3D = docs[1]
+	Toon.dress(g, {}, {})
+	_override(body.find_children("*", "MeshInstance3D", true, false), black)
+	_hd.visible = false
+	_body.visible = false
+	body.visible = false
+	var alone := await _grab()
+	body.visible = true
+	for mi: MeshInstance3D in g.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = white
+	var matte := await _grab()
+	g.queue_free()
+	body.queue_free()
+	_cut(alone, matte)
+	return alone
 
 
 func _fail(msg: String) -> void:

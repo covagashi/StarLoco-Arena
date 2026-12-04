@@ -310,6 +310,13 @@ def check_equipment(r):
         if not build.Stamp(d).fresh("garments:" + fig, build.garments_hash(fig)):
             r.fail(f"garments of {fig}: out of date: python3 tools/art/build.py equipment")
     r.note(f"  garments {len(garments) * len(build.GARMENT_FIGS):3} GLB, {gsize / 1048576:5.1f} MB")
+    hidden = os.path.join(build.SERVER_CARDS, "hidden.json")
+    if not os.path.exists(hidden) or open(hidden).read() != build.hidden_cards_json():
+        r.fail("server/content/cards/hidden.json: out of date with garments.json \"_demo\": python3 tools/art/build.py equipment")
+    demo = build.demo_garments()
+    for name in demo:
+        if name not in garments:
+            r.fail(f"garments.json \"_demo\": {name} is no garment")
     return size + gsize
 
 

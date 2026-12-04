@@ -14,8 +14,9 @@ bumps at EASE off the skin, painted with the recipe before it moves, the
 colour edges cut sharp (sharpen), made THICK, the recipe's extras (horns,
 studs), the original's weights (no arm weights on legwear), and the skin it
 covers hidden. Out: <out.glb> (the posed original without what all of them
-hide), and next to it <garment>.glb (posed, static) and <garment>_body.glb
-(the original without what that garment alone hides).
+hide), and next to it <garment>.glb (posed, static), <garment>_body.glb
+(the original without what that garment alone hides) and <garment>_5k.glb
+(S55c: the fight's garment, rest pose, skinned, in budget: export_combat).
 
 Knobs (environment): EASE, SMOOTH, DEC, THICK, HEM_HD, INSET, PEN=1 (the
 poke-through count, minutes), OVERRIDE='{json}' (a trial change to the
@@ -82,6 +83,17 @@ def mask_from_built(hi):
     me.calc_loop_triangles()
     lts = list(me.loop_triangles)
     bvh = BVHTree.FromPolygons(verts, [tuple(t.vertices) for t in lts])
+    BODY["built"] = bvh   # the fight's 5k body as the game has it (export_combat)
+    # its skin weights too: the fight's garment moves with this body, not
+    # with the original (built_weights)
+    names = {g.index: g.name for g in built.vertex_groups}
+    vw = [{names[x.group]: x.weight for x in v.groups} for v in me.vertices]
+    arm = ("upper_arm", "forearm", "hand", "thumb", "finger")
+    def armish(w):
+        return bool(w) and max(w, key=w.get).split(".")[0] in arm
+    keep = [i for i, t in enumerate(lts) if not all(armish(vw[k]) for k in t.vertices)]
+    BODY["built_w"] = (verts, [tuple(t.vertices) for t in lts], vw,
+                       BVHTree.FromPolygons(verts, [tuple(lts[i].vertices) for i in keep]), keep)
     uv = me.uv_layers.active.data
     img = bpy.data.images.load(MASK)
     W, H = img.size
@@ -197,6 +209,7 @@ def region_of(L, K, r, hi):
 DOM = []    # the original's vertex -> the bone that leads it (shell, once)
 BODY = {}   # the original's BVH in the rest pose (shell, once)
 RIM = {}    # garment -> its open edge's vertices (before it is made thick)
+ONE = {}    # garment -> its vertex count before it is made thick (the inside follows: export_combat)
 HIDE = {}   # garment -> the original's vertices it hides (kept off the original: each garment hides its own)
 CAND = {}   # garment -> the original's vertices round it (sets: groups on the original would lead its bones)
 OWN = ("Cand_", "Hidden_", "G_")   # this script's groups on the original, not bones
@@ -774,6 +787,7 @@ def hd_garments(hi, rig):
         bme = bmesh.new()
         bme.from_mesh(g.data)
         RIM[name] = [v.index for v in bme.verts if v.is_boundary]   # solidify keeps these indices
+        ONE[name] = len(bme.verts)
         bme.free()
         if th > 0:
             sm = g.modifiers.new("thick", "SOLIDIFY")
@@ -825,6 +839,205 @@ def hd_garments(hi, rig):
         print("[tick] garment", name, {"stray_weights": stray, "faces": len(g.data.polygons), **{k: res[k] for k in res if k in ("poke_verts", "covered_verts", "poke_max_m")}}, flush=True)
         out.append(g)
     return out
+
+
+# how far out a garment's fight copy sits over the others it overlaps (skin
+# out: trousers, then the top over their waistband and the boots over their
+# hem; at the same ease the two fought for the pixels: dark specks)
+LAYER = {"torso": 0.006, "boots": 0.004}
+
+
+def built_weights(ob):
+    """The fight garment's cloth takes the 5k body's own skin weights (the
+    nearest point of it, interpolated): with the original's, the two bent
+    apart in the fight's idle and the body came through (the green at the
+    back, the knee guards). A vertex the arm leads (a sleeve) looks at all of
+    the body; the rest, not at the arm's skin (the hands rest on the thighs,
+    the woman's arm against her side)."""
+    verts, tris, vw, no_arm, keep = BODY["built_w"]
+    full = BODY["built"]
+    names = {x.index: x.name for x in ob.vertex_groups}
+    me = ob.data
+    cloth = set()
+    for p in me.polygons:
+        if me.materials[p.material_index].name.startswith("cloth_"):
+            cloth.update(p.vertices)
+    done = 0
+    for i in cloth:
+        v = me.vertices[i]
+        lead = names[max(v.groups, key=lambda x: x.weight).group].split(".")[0] if v.groups else ""
+        sleeve = lead in ("upper_arm", "forearm", "hand")
+        p, _, fi, _ = (full if sleeve else no_arm).find_nearest(v.co)
+        if fi is None:
+            continue
+        t = tris[fi if sleeve else keep[fi]]
+        a, b, c = (verts[k] for k in t)
+        v0, v1, v2 = b - a, c - a, p - a
+        d00, d01, d11 = v0.dot(v0), v0.dot(v1), v1.dot(v1)
+        d20, d21 = v2.dot(v0), v2.dot(v1)
+        den = d00 * d11 - d01 * d01 or 1e-12
+        wb = (d11 * d20 - d01 * d21) / den
+        wc = (d00 * d21 - d01 * d20) / den
+        w = {}
+        for k, f in zip(t, (1.0 - wb - wc, wb, wc)):
+            for n, x in vw[k].items():
+                w[n] = w.get(n, 0.0) + max(f, 0.0) * x
+        top = sorted(w.items(), key=lambda kv: -kv[1])[:4]
+        tot = sum(x for _, x in top) or 1.0
+        for x in list(v.groups):
+            ob.vertex_groups[x.group].remove([i])
+        for n, x in top:
+            if x <= 0.0:
+                continue
+            vg = ob.vertex_groups.get(n) or ob.vertex_groups.new(name=n)
+            vg.add([i], x / tot, "REPLACE")
+        done += 1
+    return done
+
+
+def export_combat(g, rig, path, budget, kind, low=None, under=()):
+    """S55c: the garment for the fight's 5k figure, from this one in the rest
+    pose: on the same skeleton (meshy_fighter's steps build the 5k figure the
+    same way), out over the garments it overlaps (LAYER), without the inside
+    (the game draws a garment's cloth on both sides: toon_two.gdshader;
+    LINING=1 lines it along its edges instead, BAND), its flat faces merged up to a colour edge (so the edges stay as sharpen cut them,
+    not in teeth as a collapse leaves them) until it fits `budget` triangles
+    with its extras; the 5k garments' format (coach_garment.py): flat
+    cloth_<hex> colours, no UVs, skinned, Y up."""
+    ob = g.copy()
+    ob.data = g.data.copy()
+    bpy.context.scene.collection.objects.link(ob)
+    for md in list(ob.modifiers):
+        ob.modifiers.remove(md)
+    n0 = ONE[g.name]
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    # the inside: solidify's copy, n0..2*n0 (the extras, joined after, follow it)
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in range(n0, min(2 * n0, len(bm.verts)))], context="VERTS")
+    bm.faces.ensure_lookup_table()
+    cloth = [f for f in bm.faces if ob.data.materials[f.material_index].name.startswith("cloth_")]
+    extra = len(bm.faces) - len(cloth)
+    thick = os.environ.get("LINING") == "1"   # off: the cloth is drawn on both sides (toon_two.gdshader)
+    th = float(os.environ.get("THICK", "0.0025"))
+    lift = LAYER.get(kind, 0.0)
+    if lift:
+        bm.normal_update()
+        for v in {v for f in cloth for v in f.verts}:
+            v.co += v.normal * lift
+    band = float(os.environ.get("BAND", "0.04"))
+    target = int((budget - extra) * (0.6 if thick else 1.0))
+    angle = 2.0
+    while True:
+        b2 = bm.copy()
+        cf = [f for f in b2.faces if ob.data.materials[f.material_index].name.startswith("cloth_")]
+        bmesh.ops.dissolve_limit(b2, angle_limit=math.radians(angle), use_dissolve_boundaries=False,
+                                 verts=list({v for f in cf for v in f.verts}), edges=list({e for f in cf for e in f.edges}),
+                                 delimit={"MATERIAL"})
+        # ear clipping: the default cut some concave merged faces into
+        # flipped triangles (holes)
+        bmesh.ops.triangulate(b2, faces=b2.faces[:], quad_method="BEAUTY", ngon_method="EAR_CLIP")
+        t = sum(1 for f in b2.faces if ob.data.materials[f.material_index].name.startswith("cloth_"))
+        if t <= target or angle >= float(os.environ.get("MERGE_DEG", "5")):
+            break
+        b2.free()
+        angle *= 1.4
+    bm.free()
+    b2.to_mesh(ob.data)
+    b2.free()
+    if t > target:
+        # still over (many colour patches): a collapse of the cloth inside its
+        # colours only (a vertex on a colour edge or the open edge stays)
+        me = ob.data
+        mats = {}
+        for p in me.polygons:
+            for i in p.vertices:
+                mats.setdefault(i, set()).add(p.material_index)
+        bme = bmesh.new()
+        bme.from_mesh(me)
+        rim = {v.index for v in bme.verts if v.is_boundary}
+        bme.free()
+        free = [i for i, ms in mats.items() if len(ms) == 1 and i not in rim
+                and me.materials[next(iter(ms))].name.startswith("cloth_")]
+        vg = ob.vertex_groups.new(name="_dec")
+        vg.add(free, 1.0, "REPLACE")
+        dec = ob.modifiers.new("dec", "DECIMATE")
+        dec.ratio = (target + extra) / (t + extra)
+        dec.vertex_group = "_dec"
+        with bpy.context.temp_override(object=ob, active_object=ob):
+            bpy.ops.object.modifier_apply(modifier="dec")
+        ob.vertex_groups.remove(ob.vertex_groups["_dec"])
+    # merged flat faces cut corners on the curves: none left nearer the
+    # skin than most of the ease (the 5k body's skin came through)
+    me = ob.data
+    keep_off = float(os.environ.get("EASE", "0.006")) * 0.8 + lift
+    pushed = 0
+    # off the original and off the fight's 5k body as the game has it (`low`,
+    # <built.glb>: a reduction, it stands out of the original by a few mm in
+    # places: a belt, the knee guards)
+    bodies = [(BODY["rest"], keep_off)] + ([(low, keep_off)] if low is not None else []) + \
+        [(u, float(os.environ.get("OVER", "0.012"))) for u in under]   # and off the trousers it goes over (at 6 mm their waistband still came through)
+    for p in me.polygons:
+        if not me.materials[p.material_index].name.startswith("cloth_"):
+            continue
+        for i in p.vertices:
+            v = me.vertices[i]
+            for b, off in bodies:
+                hit = b.find_nearest(v.co)
+                if hit[0] is None or (v.co - hit[0]).length > 0.05:
+                    continue
+                d = (v.co - hit[0]).dot(hit[1])
+                if d < off:
+                    v.co += hit[1] * (off - d)
+                    pushed += 1
+    if os.environ.get("DEBUG_MW"):
+        print("[mw] ob", [list(map(lambda x: round(x, 3), r)) for r in ob.matrix_world], "rig", [list(map(lambda x: round(x, 3), r)) for r in rig.matrix_world], flush=True)
+    rew = built_weights(ob) if os.environ.get("BUILT_WEIGHTS", "1") == "1" else 0
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    if thick and th > 0:
+        # the lining: the cloth within BAND of its edges, again, th inside,
+        # facing in (deeper in no one sees the inside)
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bm.normal_update()
+        dist = {v: 0.0 for v in bm.verts if v.is_boundary}
+        todo = list(dist)
+        while todo:
+            nxt = []
+            for v in todo:
+                for e in v.link_edges:
+                    w = e.other_vert(v)
+                    d = dist[v] + e.calc_length()
+                    if d < band and d < dist.get(w, 9.0):
+                        dist[w] = d
+                        nxt.append(w)
+            todo = nxt
+        faces = [f for f in bm.faces if ob.data.materials[f.material_index].name.startswith("cloth_")
+                 and all(v in dist for v in f.verts)]
+        dup = bmesh.ops.duplicate(bm, geom=faces)
+        nv = [x for x in dup["geom"] if isinstance(x, bmesh.types.BMVert)]
+        nf = [x for x in dup["geom"] if isinstance(x, bmesh.types.BMFace)]
+        for v in nv:
+            v.co -= v.normal * th
+        bmesh.ops.reverse_faces(bm, faces=nf)
+        bm.to_mesh(ob.data)
+        bm.free()
+    t = sum(len(p.vertices) - 2 for p in ob.data.polygons)
+    ob.parent = rig
+    am = ob.modifiers.new("rig", "ARMATURE")
+    am.object = rig
+    select_only([ob, rig])
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
+                              export_animations=False, export_def_bones=False, export_yup=True,
+                              export_texcoords=False)
+    lo = ob.data
+    lo.calc_loop_triangles()
+    mine = BVHTree.FromPolygons([ob.matrix_world @ v.co for v in lo.vertices], [tuple(t.vertices) for t in lo.loop_triangles])
+    print("[tick] combat", g.name, {"tris": t, "angle": round(angle, 1), "extras_tris": extra, "pushed": pushed, "reweighted": rew,
+                                    "kb": os.path.getsize(path) // 1024}, flush=True)
+    bpy.data.objects.remove(ob)
+    return mine
 
 
 def posed_hide(hi, g):
@@ -945,6 +1158,17 @@ def main():
     lap("weights+mask")
     garms = hd_garments(hi, rig)
     lap("garments")
+    if os.environ.get("COMBAT", "1") == "1":   # rest pose still: the fight's garments
+        low = BODY["built"]
+        under = []   # the trousers first: the top and the boots go over them
+        for g in sorted(garms, key=lambda g: g.name.split("_")[0] not in ("pants", "skirt")):
+            kind = g.name.split("_")[0]
+            b = export_combat(g, rig, os.path.join(os.path.dirname(os.path.abspath(OUT)), g.name + "_5k.glb"),
+                              int(os.environ.get("COMBAT_TRIS", "3400")), kind, low,
+                              under if kind in LAYER else ())
+            if kind in ("pants", "skirt"):
+                under.append(b)
+        lap("combat")
     rig_anims.ANKLE = (J["foot.L"].z + J["foot.R"].z) / 2
     rig_anims.TOE = (J["toe.L"].z + J["toe.R"].z) / 2
     rig_anims.OVERHEAD_OUT = float(mf.OPT["overhead_out"])

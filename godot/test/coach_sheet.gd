@@ -7,6 +7,7 @@ extends SceneTree
 ##
 ##   xvfb-run -a godot --path godot --resolution 1600x720 -s test/coach_sheet.gd -- OUT.png [--male] [--hair=r,g,b] [--skin=N|r,g,b] [--k=5]
 ##       [--y=FOOT_Y] [--dirs=2,1,0,6]   (a bigger --k with a lower foot: up close)
+##       [--pieces=torso_kepika,pants_kepika] [--fight]   (S55c: wearing those garments, in the fight's idle)
 
 const Direction8 := preload("res://src/util/direction8.gd")
 const Fighter3D := preload("res://src/anims/fighter3d.gd")
@@ -23,6 +24,8 @@ func _run() -> void:
 	var skin := Vector3.ZERO   # zero: Palettes.SKIN[1]
 	var k := 5.0
 	var foot := -1.0
+	var pieces: Array = []
+	var fight := false
 	var dirs := [Direction8.FRONT, 1, 0, 6]   # S, SE, E, N
 	for a in OS.get_cmdline_user_args():
 		if a.ends_with(".png"):
@@ -39,6 +42,10 @@ func _run() -> void:
 			k = float(a.trim_prefix("--k="))
 		elif a.begins_with("--y="):
 			foot = float(a.trim_prefix("--y="))
+		elif a.begins_with("--pieces="):
+			pieces = Array(a.trim_prefix("--pieces=").split(","))
+		elif a == "--fight":
+			fight = true
 		elif a.begins_with("--dirs="):
 			dirs = Array(a.trim_prefix("--dirs=").split(",")).map(func(d): return int(d))
 	var vp := root.get_visible_rect().size
@@ -53,8 +60,11 @@ func _run() -> void:
 		spr.scale = Vector2(k, k)
 		spr.position = Vector2(vp.x * (i + 0.5) / dirs.size(), foot if foot > 0 else vp.y - 20.0)
 		root.add_child(spr)
-		if not Direction8.load_idle(spr, Fighter3D.coach_key(sex), dirs[i], "AnimMenu"):
+		if fight or not Direction8.load_idle(spr, Fighter3D.coach_key(sex), dirs[i], "AnimMenu"):
 			Direction8.load_idle(spr, Fighter3D.coach_key(sex), dirs[i])
+		if spr.model3d != null:
+			for p: String in pieces:
+				spr.model3d.equip(p.get_slice("_", 0), p)
 	for i in 12:
 		await process_frame
 	await RenderingServer.frame_post_draw

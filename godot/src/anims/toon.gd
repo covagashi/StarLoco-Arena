@@ -15,6 +15,7 @@ const TOON := preload("res://src/anims/toon.gdshader")
 ## S35c: a coach's mark (material "mark_*", coach_garment.py): an emblem on
 ## the skin, cut by its alpha, never outlined.
 const TOON_CUT := preload("res://src/anims/toon_cut.gdshader")
+const TOON_TWO := preload("res://src/anims/toon_two.gdshader")
 const OUTLINE := preload("res://src/anims/toon_outline.gdshader")
 const NO_OUTLINE := ["sclera", "iris", "pupil", "glint", "lash", "hair_brow", "mouth", "eye"]
 
@@ -70,7 +71,7 @@ static func material(src: BaseMaterial3D, tints := {}, mask := {}, live := {}) -
 		return _cache[key]
 	var t := ShaderMaterial.new()
 	var cut := src.resource_name.begins_with("mark_")
-	t.shader = TOON_CUT if cut else TOON
+	t.shader = TOON_CUT if cut else (TOON_TWO if src.resource_name.begins_with("cloth_") else TOON)
 	t.set_shader_parameter("albedo", src.albedo_color if mask.has("tex") else colour)
 	if src.albedo_texture:
 		t.set_shader_parameter("albedo_tex", src.albedo_texture)

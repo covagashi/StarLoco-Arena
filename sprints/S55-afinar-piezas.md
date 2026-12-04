@@ -403,11 +403,57 @@ una demo». S55b cerrado; la marca queda para la expansión.
 ### S55c — Al build y al combate
 
 - [x] `hd_garment.py` a `godot/tools/blender/characters/` (2026-12-04)
-- [ ] `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
-- [ ] en la demo, solo las prendas de los dos trajes en la tienda / el armario (las demás, ocultas, no borradas)
-- [ ] las seis prendas del combate (5k): las de hoy con lo aprendido (cuello, sisa, pesos de piernas, el bajo) o reducidas de estas
+- [x] `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
+- [x] en la demo, solo las prendas de los dos trajes en la tienda / el armario (las demás, ocultas, no borradas)
+- [x] las seis prendas del combate (5k): reducidas de las HD
 - [ ] smokes y `check.py` en verde
 - [ ] la hoja de las 167 piezas rígidas (paso 6 del plan) para que el dueño diga cuáles se rehacen
+
+Hecho (2026-12-04, el dueño: «sí, hazlo, termina los sprints»):
+
+- **Una sola lista:** `garments.json` `"_demo"` (las seis prendas). De ella
+  salen el build, el renderizador y lo que el servidor oculta.
+- **Los menús** (`build.py`, paso 5c): tras posar el original, `hd_garment.py`
+  hace las seis prendas de cada coach (`out/hd/garments/<coach>/`, sello
+  `hdgarments:`), y `coach_portrait.gd --garments=<dir>` pinta cada una con
+  su nombre de pieza (`torso_kepika`…): el juego no cambia. Cada prenda,
+  encendida sola y recortada donde su propio cuerpo (el original sin lo que
+  ella oculta) queda delante. Las otras 98 no tienen capa (nadie puede
+  ponérselas): la web baja menos.
+- **Ocultas en el servidor:** `server/content/cards/hidden.json` (98 cartas,
+  lo escribe `build.py equipment`; `check.py` falla si no casa con
+  `"_demo"`). `Cards.Hidden`: no las ofrecen la tienda de cada Card Master ni
+  el bazar, los sobres, las cartas a elegir cada pocas victorias, las de
+  inicio ni las recompensas de los desafíos (un desafío que solo pagaba
+  prendas ocultas paga fichas, como los que no dan cartas). Quien ya tenga
+  una, la conserva (`Get` la sigue encontrando). Pruebas:
+  `TestHiddenCards`, `TestShippedHiddenCards`, `TestHiddenRewardNotGranted`.
+- **El combate (5k):** las de hoy tenían el arriba kepika del hombre sin
+  espalda, el sujetador del original asomando sobre el escote bajo y los
+  bordes de color en dientes de sierra. Ahora salen de las HD, en la misma
+  pasada (`export_combat` en `hd_garment.py`, `<prenda>_5k.glb`, que el
+  build copia sobre las de `coach_garment.py`): en reposo, sin el forro,
+  caras planas unidas hasta 5° sin cruzar un borde de color (triangulado
+  por orejas: el de por defecto dejaba triángulos del revés, agujeros) y el
+  resto con un colapso que no toca los bordes de color, hasta 3 400
+  triángulos. Lo aprendido por el camino:
+  - **Los pesos, los del cuerpo de 5k** (`built_weights`), no los del
+    original: con los del original, en la pose de combate la tela y el
+    cuerpo se doblaban distinto y el cuerpo asomaba (la braga verde de la
+    mujer, sus rodilleras). La manga mira todo el cuerpo; lo demás, no la
+    piel del brazo (las manos descansan en los muslos).
+  - **Lejos del cuerpo que tiene el juego** (`<built.glb>`), no solo del
+    original: la reducción a 5k sobresale unos mm en sitios.
+  - **Por capas** (`LAYER`, `OVER`): el pantalón primero; el arriba, 12 mm
+    por encima de él (a 6 mm la cintura oscura del pantalón asomaba en la
+    franja naranja de la mujer); las botas, por encima de su bajo.
+  - **La tela se pinta por los dos lados** (`toon_two.gdshader`, materiales
+    `cloth_*`): por el escote abierto se veía el revés del cuello, y con el
+    revés descartado lo que se veía era la tinta (casco invertido) en negro.
+    Así no hace falta forro (con forro no cabían en el presupuesto).
+  Hojas: `~/codigo/temp/garments/combat/cmp-{f,m}-{kepika,sedforme}.png`
+  (antes | nueva). Quedan las manchas blancas en las rodillas de la mujer,
+  que ya tiene la HD (la pintura de la receta sobre sus rodilleras).
 
 ## Expansión: el resto de prendas (si el juego tira)
 
