@@ -1,6 +1,6 @@
 # S55 — Afinar la ropa y las piezas, una a una
 
-**Planificado:** 2026-11-27 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** 🟡 en curso (2026-11-27)
+**Planificado:** 2026-11-27 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** ✅ cerrado para la demo (2026-12-04): los dos trajes en menús y combate, el resto oculto; pendiente del dueño qué piezas rígidas se rehacen; la expansión, aparte
 
 ## Por qué
 
@@ -406,8 +406,8 @@ una demo». S55b cerrado; la marca queda para la expansión.
 - [x] `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
 - [x] en la demo, solo las prendas de los dos trajes en la tienda / el armario (las demás, ocultas, no borradas)
 - [x] las seis prendas del combate (5k): reducidas de las HD
-- [ ] smokes y `check.py` en verde
-- [ ] la hoja de las 167 piezas rígidas (paso 6 del plan) para que el dueño diga cuáles se rehacen
+- [x] smokes y `check.py` en verde
+- [x] la hoja de las 167 piezas rígidas (paso 6 del plan) para que el dueño diga cuáles se rehacen
 
 Hecho (2026-12-04, el dueño: «sí, hazlo, termina los sprints»):
 
@@ -454,6 +454,21 @@ Hecho (2026-12-04, el dueño: «sí, hazlo, termina los sprints»):
   Hojas: `~/codigo/temp/garments/combat/cmp-{f,m}-{kepika,sedforme}.png`
   (antes | nueva). Quedan las manchas blancas en las rodillas de la mujer,
   que ya tiene la HD (la pintura de la receta sobre sus rodilleras).
+- **Comprobado:** `build.py equipment` y `check.py` (0 fallos; prendas 12,4
+  MB), `run_tests.sh --headless` (26 suites, 1685, 0 fallos), `go test
+  ./...` del servidor, y los smokes `coach_look`, `inventory`, `cardpick`,
+  `world` (las tiendas, 41/0), `hub`, `report` y `fight`, cada uno con su
+  servidor (`seeded_smoke.sh`). La partida entera de S53 en el build web
+  (S54, abajo).
+- **La hoja de las 167 piezas rígidas:** `~/codigo/temp/sheets/rigid/`
+  (`coach-<ranura>[-n].png`, 92 del coach; `fighter-<ranura>[-n].png`, 75 de
+  los luchadores), cada carta con su número, su pieza y la figura que la
+  lleva. Para que el dueño diga cuáles se rehacen; las demás se quedan.
+
+**S55 cerrado para la demo (2026-12-04):** los dos trajes en menús y
+combate, las otras 98 prendas ocultas. Queda del dueño la lista de piezas
+rígidas a rehacer (si alguna); la expansión (E1–E5, abajo) espera a que el
+juego tire.
 
 ## Expansión: el resto de prendas (si el juego tira)
 

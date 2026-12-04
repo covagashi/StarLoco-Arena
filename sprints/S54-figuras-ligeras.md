@@ -1,6 +1,6 @@
 # S54 — Figuras ligeras: 3D para jugar, imagen para mirar
 
-**Planificado:** 2026-11-26 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** 🔵 en curso (2026-11-27): pasos 0–3 hechos; el 4 hecho (los cuatro menús con la imagen entera), el 5 (luchadores) hecho; quedan web, invocaciones y pies
+**Planificado:** 2026-11-26 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** 🔵 en curso (2026-11-27): pasos 0–3 hechos; el 4 hecho (los cuatro menús con la imagen entera), el 5 (luchadores) hecho; quedan invocaciones y pies
 
 ## Por qué
 
@@ -617,3 +617,31 @@ creación, 352 en Equipo del coach, 134 en la subida de nivel):
 - **Comprobado:** `check.py` limpio, `run_tests.sh` 1685/0,
   `coach_look_smoke`, `report_smoke` (subida de nivel), `hub_smoke`,
   `coach_turn_smoke`, `first_play_smoke` (14/14).
+
+### El 3D del coach fuera del arranque de la web (2026-12-04)
+
+Todos los menús dibujan el coach con su imagen (paso 4b), así que el 3D de
+los dos coaches y las piezas de equipo (GLB) solo hacen falta en combate y
+en las figuras de los luchadores: pasan del grupo `boot` al `figures`
+(`tools/web/pack_web.gd`), que se baja de fondo desde el inicio de sesión y
+espera el primer combate; en `boot` queda `pieces.json` (qué pieza lleva
+cada carta: la imagen la necesita). Y las 98 prendas que la demo oculta
+(S55c) ya no viajan (`pack_arenas.gd` `equipment_files`, también en
+escritorio).
+
+| | antes | ahora |
+|---|---|---|
+| `boot` (la primera carga) | 1 789 ficheros, 26,4 MB | 1 410, **18,1 MB** |
+| `figures` (de fondo) | 33 ficheros, 14,4 MB | 216, 17,4 MB |
+| boot + figures | 40,8 MB | 35,5 MB |
+
+La memoria: el navegador guarda cada parte del grupo mientras la
+desempaqueta y esa memoria no vuelve (cabecera de `pack_web.gd`); el
+arranque pasa de 10 partes a 6. La de vídeo no cambia en los menús: desde
+el paso 4b no instancian el 3D del coach.
+
+**Comprobado:** la partida entera de S53 (`first_play_test.mjs`) en el
+build web, contra un servidor local en su propio espacio de red, a
+1280×720 y a 1920×1080 (con el cambio de tamaño en mitad del combate):
+las dos llegan a «¡Ya sabes pelear!». El script no arrancaba: al reescribir
+su cabecera el 2026-11-25 se perdieron sus `import`; vueltos a poner.

@@ -6,11 +6,13 @@ extends SceneTree
 ##   godot --headless --path godot --export-release Web ../dist/web/index.html
 ##   godot --headless --path godot -s tools/web/pack_web.gd -- ../dist/web
 ## Writes <dist>/bundles/:
-##   boot-K.<hash>.zip      assets/ (ui, i18n, audio, content), the two coaches' pictures (S54), the two
-##                          coaches and every equipment piece: the first load
-##   figures-K.<hash>.zip   the fighters and summons: fetched in the
-##                          background from the login on, and awaited by
-##                          the first fight
+##   boot-K.<hash>.zip      assets/ (ui, i18n, audio, content), the two coaches' pictures (S54) and
+##                          which card shows which piece: the first load
+##   figures-K.<hash>.zip   the 3D figures (fighters, summons and, since every
+##                          menu draws the coach from its picture, the two
+##                          coaches) and every equipment piece: fetched in the
+##                          background from the login on, and awaited by the
+##                          first fight
 ##   arena-NN-K.<hash>.zip  one arena's layout, shapes, kits and models,
 ##                          downloaded when a fight on it starts
 ##   manifest.json          group -> {"bytes", "parts": [{"url", "bytes"}]};
@@ -43,15 +45,13 @@ func _initialize() -> void:
 	_assets("res://assets", "assets", boot)
 	var figs := Pack.figure_files()
 	for src: String in figs:
-		var to: String = "art/" + figs[src]
-		# the coaches are drawn from the first screens on: they come with boot
-		(boot if to.get_file().begins_with("coach_") else figures)[src] = to
+		figures[src] = "art/" + figs[src]   # S54: the menus' coach is its picture
 	var pt := Pack.portrait_files()    # S54: the lobby's coach is its picture
 	for src: String in pt:
 		boot[src] = "art/" + pt[src]
-	var eq := Pack.equipment_files()   # the lobby dresses the coach at once
+	var eq := Pack.equipment_files()   # worn in 3D only: the menus dress the picture
 	for src: String in eq:
-		boot[src] = "art/" + eq[src]
+		(boot if src.ends_with(".json") else figures)[src] = "art/" + eq[src]
 	groups["boot"] = boot
 	groups["figures"] = figures
 	for arena in range(1, Layout.RELEASE + 1):

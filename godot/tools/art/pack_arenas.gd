@@ -119,7 +119,8 @@ static func portrait_files() -> Dictionary:
 
 
 ## Which card shows which piece (S35c) and every piece it names: a rigid
-## model, or one garment per coach figure (equipment/garments.json).
+## model, or one garment per coach figure (equipment/garments.json). S55c:
+## not the garments the demo hides (garments.json "_demo"): no one wears them.
 static func equipment_files() -> Dictionary:
 	var files := {}
 	var pieces_src: String = Layout.ART_DIR.path_join(Fighter3D.PIECES)
@@ -129,11 +130,14 @@ static func equipment_files() -> Dictionary:
 	var garments = JSON.parse_string(FileAccess.get_file_as_string(garments_src))
 	if not garments is Dictionary:
 		garments = {}
+	var demo: Array = garments.get("_demo", [])
 	if tables is Dictionary:
 		for table: Dictionary in [tables.get("fighter", {}), tables.get("coach", {})]:
 			for piece: String in table.values():
 				var src: String = Layout.ART_DIR.path_join(Fighter3D.EQUIP_DIR % piece)
 				if garments.has(piece):   # one per coach figure
+					if not demo.is_empty() and not piece in demo:
+						continue
 					for c: String in Fighter3D.COACHES.values():
 						src = Layout.ART_DIR.path_join(Fighter3D.GARMENT_DIR % [c.get_file().get_basename(), piece])
 						files[src] = src.trim_prefix(Layout.ART_DIR + "/")

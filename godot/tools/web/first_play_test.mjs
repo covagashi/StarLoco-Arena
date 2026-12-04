@@ -15,6 +15,12 @@
 // Needs a game server with ws_addr and limits.demo_accounts on (a local one:
 // oracle-2 caps demo accounts per address and hour).
 
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
+import { extname, join } from "node:path";
+const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
+
 const [dir, ws, out, wArg, hArg] = process.argv.slice(2);
 const W = Number(wArg || 1280), H = Number(hArg || 720), K = Math.min(W / 1280, H / 720);
 const TYPES = { ".html": "text/html", ".js": "application/javascript", ".wasm": "application/wasm",
