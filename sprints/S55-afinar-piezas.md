@@ -318,7 +318,7 @@ quita la franja de barriga que el dueño vio en kepika).
 - [x] `pants_sedforme`
 - [x] `boots_sedforme`
 - [x] `torso_kepika` con `HEM_HD` (pantalón y botas kepika, como están)
-- [x] hojas en `~/codigo/capturas/s55/s55b/`
+- [x] hojas en `~/codigo/capturas/s55/s55b/` (borradas el 2026-12-01; se rehacen en `~/codigo/temp/`)
 
 Hecho (2026-11-29). Con el Ally libre, una pasada de cuatro prendas son
 ~1 min por coach (con el juego abierto eran horas: el equipo iba
@@ -355,6 +355,16 @@ tapando la faja, una mancha suelta. Arreglado:
   punta colgando de la faja) en vez de uno redondo; también cambia la de 5k.
 
 Hojas rehechas (`01`–`04`). Pendiente: el repaso del dueño.
+
+**2026-12-01: el dueño borró `~/codigo/capturas`** (ocupaba demasiado), y con
+ella las hojas y los scripts de S55 (`hd_garment.py`, `run.sh`, `s55b.sh`,
+`sets.sh`, `coach_portrait_hdc.gd`), que no estaban en git. Las prendas
+quedan por rehacer. Para retomar, primero el script va al repo
+(`godot/tools/blender/characters/hd_garment.py`), partiendo de
+`~/.claude/skills/blender-clothing/scripts/garment.py` y de lo que cuenta
+este sprint (S55a–b: `THICK`, `RIM`, `sharpen()`, `HEM_HD` por prenda, el
+nudo de la faja). Las hojas van a `~/codigo/temp/`. Este paso se junta con
+el primero de S55c.
 
 ### S55c — Al build y al combate
 
