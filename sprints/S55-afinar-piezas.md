@@ -318,7 +318,7 @@ quita la franja de barriga que el dueño vio en kepika).
 - [x] `pants_sedforme`
 - [x] `boots_sedforme`
 - [x] `torso_kepika` con `HEM_HD` (pantalón y botas kepika, como están)
-- [x] hojas en `~/codigo/capturas/s55/s55b/` (borradas el 2026-12-01; se rehacen en `~/codigo/temp/`)
+- [x] hojas en `~/codigo/capturas/s55/s55b/` (borradas el 2026-12-01; rehechas el 2026-12-04 en `~/codigo/temp/garments/sheets/s55b/`)
 
 Hecho (2026-11-29). Con el Ally libre, una pasada de cuatro prendas son
 ~1 min por coach (con el juego abierto eran horas: el equipo iba
@@ -357,18 +357,29 @@ tapando la faja, una mancha suelta. Arreglado:
 Hojas rehechas (`01`–`04`). Pendiente: el repaso del dueño.
 
 **2026-12-01: el dueño borró `~/codigo/capturas`** (ocupaba demasiado), y con
-ella las hojas y los scripts de S55 (`hd_garment.py`, `run.sh`, `s55b.sh`,
-`sets.sh`, `coach_portrait_hdc.gd`), que no estaban en git. Las prendas
-quedan por rehacer. Para retomar, primero el script va al repo
-(`godot/tools/blender/characters/hd_garment.py`), partiendo de
-`~/.claude/skills/blender-clothing/scripts/garment.py` y de lo que cuenta
-este sprint (S55a–b: `THICK`, `RIM`, `sharpen()`, `HEM_HD` por prenda, el
-nudo de la faja). Las hojas van a `~/codigo/temp/`. Este paso se junta con
-el primero de S55c.
+ella las hojas y los scripts de S55, que no estaban en git.
+
+**2026-12-04: los scripts, recuperados y en el repo.** Cada edición quedó en
+los registros de las sesiones: repetidas en orden sobre una copia aislada
+(sin red, Blender y Godot sustituidos), salen idénticos (la base de S54,
+comprobada contra su volcado de entonces; las cifras de la pasada, iguales
+a las de los registros donde no hubo arreglos después). Ahora:
+
+- `godot/tools/blender/characters/hd_garment.py` (las prendas, del original);
+- `godot/tools/blender/clothing/` (`garment.py` de la skill `blender-clothing`
+  1.3.0, MIT, copiado: el repo construye sin la skill);
+- `godot/tools/art/coach_portrait_hd.gd` (el renderizador con `--static=`);
+- `godot/tools/art/garments/` (`pass.sh`, `sets.sh`, `sheet.py`, `grid.py`,
+  `compose.py`): todo sale a `~/codigo/temp/garments/`.
+
+Hojas rehechas en `~/codigo/temp/garments/sheets/s55b/` (`01`–`03` prenda a
+prenda, `04`–`05` el traje entero). Una pasada de seis prendas: ~100 s por
+coach; los trajes enteros, 4 min. Pendiente: el repaso del dueño.
 
 ### S55c — Al build y al combate
 
-- [ ] `hd_garment.py` a `godot/tools/blender/characters/` y `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
+- [x] `hd_garment.py` a `godot/tools/blender/characters/` (2026-12-04)
+- [ ] `build.py` (las imágenes de los menús con estos dos trajes; sello por prenda)
 - [ ] en la demo, solo las prendas de los dos trajes en la tienda / el armario (las demás, ocultas, no borradas)
 - [ ] las seis prendas del combate (5k): las de hoy con lo aprendido (cuello, sisa, pesos de piernas, el bajo) o reducidas de estas
 - [ ] smokes y `check.py` en verde

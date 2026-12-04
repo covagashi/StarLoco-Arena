@@ -57,6 +57,7 @@ third-party and keep their own licences, listed at the end.
 | Blender 5.2 | GPL (the program; what it outputs is ours) | Curved pieces, AO, rigging and animation |
 | Meshy | Commercial service, owner's Pro plan (private assets) | Figure meshes |
 | pymeshlab (MeshLab's Python build, in Blender's Python) | GPL-3.0 (the program; what it outputs is ours) | S53: the coaches' clean reduction (quadric collapse) |
+| blender-clothing skill, `garment.py` (vendored in `tools/blender/clothing/`) | MIT | S55: the coach's clothes made from the full original (`hd_garment.py`) |
 
 ## Still retail (leaving)
 

@@ -150,6 +150,19 @@ pesos), 30 s.
   `build.py` hace los dos pasos tras las prendas (`--frame` en
   `PORTRAIT_FRAMES`). Para ver un coach en el lobby sin servidor:
   `xvfb-run -a godot --path . --resolution 1920x1080 -s test/lobby_coach_sheet.gd -- --out=<png> --sex=1 --hair=3 --pieces=hat_kepika,torso_kepika`.
+- **Prendas hechas del original** (S55, aún fuera del build): para la
+  imagen de los menús, cada prenda se hace del original de 676k con
+  `tools/blender/characters/hd_garment.py` (la receta de `garments.json`
+  como corte, la tela relajada por encima de los bultos, color con bordes
+  nítidos, grosor, los pesos del original y la piel tapada oculta), sobre
+  `garment.py` de la skill `blender-clothing`, copiado en
+  `tools/blender/clothing/`. Lo renderiza `tools/art/coach_portrait_hd.gd`
+  (cada prenda posada, encendida sola y recortada donde el original queda
+  delante). Para probarlas y hacer hojas, `tools/art/garments/`:
+  `pass.sh <coach> <prenda>,…` (hoy y nueva, prenda a prenda), `sets.sh
+  [traje…]` (el traje entero en las dos coaches), `sheet.py` y `grid.py`.
+  Todo sale a `~/codigo/temp/garments/` (`PIPPOP_TEMP`), nunca al repo.
+  Una pasada: ~1 min por prenda y coach con el equipo libre.
 
 ## 3. Comprobar: `tools/art/check.py`
 
