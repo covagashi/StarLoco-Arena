@@ -84,7 +84,7 @@ func TestDrawPickOffer(t *testing.T) {
 	owned := map[int32]bool{}
 	var keep int32
 	for id, c := range cc.Cards.All() {
-		if pickableTypes[c.Type] && c.Value > 0 {
+		if pickableTypes[c.Type] && c.Value > 0 && !cc.Cards.Hidden(id) {
 			if keep == 0 {
 				keep = id
 				continue

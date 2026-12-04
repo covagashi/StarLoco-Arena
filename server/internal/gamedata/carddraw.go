@@ -57,7 +57,7 @@ func NewDrawTable(cards *Cards, rng *rand.Rand) *DrawTable {
 	}
 	for _, c := range cards.All() {
 		t.byID[c.ID] = c
-		if c.ObtainableInDraw {
+		if c.ObtainableInDraw && !cards.Hidden(c.ID) {
 			b := valueBucket(c.Value)
 			t.buckets[b] = append(t.buckets[b], c.ID)
 		}

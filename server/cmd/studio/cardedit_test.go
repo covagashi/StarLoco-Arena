@@ -27,6 +27,9 @@ func contentCopy(t *testing.T) string {
 		if err != nil || d.IsDir() {
 			return err
 		}
+		if p == "hidden.json" {
+			return nil // written by godot/tools/art/build.py, not by the card editor
+		}
 		want, _ := fs.ReadFile(content.Cards, p)
 		got, err := os.ReadFile(filepath.Join(dir, p))
 		if err != nil {

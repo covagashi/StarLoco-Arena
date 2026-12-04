@@ -40,6 +40,7 @@ const (
 	cardContentSets     = "sets.json"
 	cardContentFighters = "fighter.json"
 	cardContentEvents   = "events.json"
+	cardContentHidden   = "hidden.json"
 )
 
 // LoadCardContent decodes a card content tree (content.Cards, or os.DirFS of a
@@ -80,8 +81,25 @@ func LoadCardContent(fsys fs.FS) (*CardContent, error) {
 	if err := readContentFile(fsys, cardContentEvents, &events); err != nil {
 		return nil, err
 	}
+	cards := NewCards(coach...)
+	// hidden.json (optional): the cards nothing offers for now
+	if _, err := fs.Stat(fsys, cardContentHidden); err == nil {
+		var h struct {
+			Doc   string  `json:"_doc"`
+			Cards []int32 `json:"cards"`
+		}
+		if err := readContentFile(fsys, cardContentHidden, &h); err != nil {
+			return nil, err
+		}
+		for _, id := range h.Cards {
+			if cards.Get(id) == nil {
+				return nil, fmt.Errorf("card content: %s names card %d, which is not a coach card", cardContentHidden, id)
+			}
+		}
+		cards.SetHidden(h.Cards)
+	}
 	return &CardContent{
-		Cards:    NewCards(coach...),
+		Cards:    cards,
 		Sets:     NewCardSets(sets...),
 		Fighters: NewFighterCards(fighters...),
 		Events:   NewEvents(events...),

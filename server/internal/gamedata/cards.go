@@ -110,6 +110,11 @@ const resurrectAction int32 = 13
 // Cards holds all coach-card templates by id.
 type Cards struct {
 	byID map[int32]*CoachCard
+	// hidden are the cards nothing offers for now (content/cards/hidden.json,
+	// S55c: the demo's coach shows two outfits, the other garments wait for an
+	// expansion). Get still finds them, so a coach that owns one keeps it; the
+	// shops, draws, picks, rewards and starter cards skip them.
+	hidden map[int32]bool
 }
 
 // NewCards builds a Cards catalog from an explicit set of templates. Intended
@@ -125,6 +130,17 @@ func NewCards(templates ...*CoachCard) *Cards {
 	return c
 }
 
+// SetHidden marks the cards nothing offers (see Cards.hidden).
+func (c *Cards) SetHidden(ids []int32) {
+	c.hidden = make(map[int32]bool, len(ids))
+	for _, id := range ids {
+		c.hidden[id] = true
+	}
+}
+
+// Hidden reports whether nothing offers card id (see Cards.hidden).
+func (c *Cards) Hidden(id int32) bool { return c.hidden[id] }
+
 // Get returns a card template by id, or nil.
 func (c *Cards) Get(id int32) *CoachCard { return c.byID[id] }
 
@@ -136,7 +152,7 @@ func (c *Cards) All() map[int32]*CoachCard { return c.byID }
 func (c *Cards) Priced() []int32 {
 	ids := make([]int32, 0, len(c.byID))
 	for id, card := range c.byID {
-		if len(card.Price) > 0 {
+		if len(card.Price) > 0 && !c.hidden[id] {
 			ids = append(ids, id)
 		}
 	}
@@ -152,7 +168,7 @@ func (c *Cards) CardsInSet(cardSet int32) []int32 {
 	}
 	ids := make([]int32, 0, 8)
 	for id, card := range c.byID {
-		if card.CardSet == cardSet {
+		if card.CardSet == cardSet && !c.hidden[id] {
 			ids = append(ids, id)
 		}
 	}

@@ -387,6 +387,9 @@ func (d *Deps) awardChallengeRewards(coachID uint, sess *Session, challengeID in
 				"challenge", challengeID, "card", id)
 			continue
 		}
+		if d.Cards != nil && d.Cards.Hidden(id) {
+			continue // S55c: a garment kept for the expansion
+		}
 		qty[id]++
 	}
 	if len(qty) == 0 {

@@ -26,6 +26,10 @@ func challengeRewardDeps(t *testing.T) (*Deps, uint) {
 	if err != nil {
 		t.Fatalf("LoadCards: %v", err)
 	}
+	// these tests pin the reward mechanics with challenge 33's cards (186,
+	// 189), which are garments the demo hides (S55c): shown here;
+	// TestHiddenRewardNotGranted covers the hiding
+	cards.SetHidden(nil)
 
 	acc, _ := st.Accounts.CreateAccount("chalwin", "pw", false)
 	coach, _ := st.Coaches.Create(acc.ID, "ChalWinner", 0, 0, 0)
@@ -389,5 +393,19 @@ func TestCardlessChallengePaysTokensOnce(t *testing.T) {
 	winChallenge(t, d, coachID, 33) // pays cards 186 and 189
 	if got := tokenBalance(t, d, coachID); got != mid {
 		t.Errorf("a card-paying challenge also paid tokens: %d -> %d", mid, got)
+	}
+}
+
+// TestHiddenRewardNotGranted (S55c): a reward card the demo hides is not
+// granted; the challenge's other cards are.
+func TestHiddenRewardNotGranted(t *testing.T) {
+	d, coachID := challengeRewardDeps(t)
+	d.Cards.SetHidden([]int32{186})
+	winChallenge(t, d, coachID, 33)
+	if got := ownedQty(t, d, coachID, 186); got != 0 {
+		t.Errorf("hidden card 186 granted (%d)", got)
+	}
+	if got := ownedQty(t, d, coachID, 189); got < 1 {
+		t.Errorf("card 189 not granted")
 	}
 }

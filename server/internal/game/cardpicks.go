@@ -49,7 +49,7 @@ func drawPickOffer(cards *gamedata.Cards, owned map[int32]bool, rng *rand.Rand) 
 	}
 	var fresh, have []*gamedata.CoachCard
 	for _, c := range cards.All() {
-		if !pickableTypes[c.Type] || c.Value <= 0 {
+		if !pickableTypes[c.Type] || c.Value <= 0 || cards.Hidden(c.ID) {
 			continue
 		}
 		if owned[c.ID] {

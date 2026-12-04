@@ -35,6 +35,9 @@ func (s *Session) grantStarterCards(coach *domain.Coach) {
 	// Take up to 10 lowest card ids.
 	ids := make([]int32, 0, s.deps.Cards.Len())
 	for id := range s.deps.Cards.All() {
+		if s.deps.Cards.Hidden(id) {
+			continue
+		}
 		ids = append(ids, id)
 	}
 	sortInt32(ids)
