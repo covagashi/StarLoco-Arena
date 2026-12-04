@@ -19,7 +19,7 @@ hide), and next to it <garment>.glb (posed, static) and <garment>_body.glb
 
 Knobs (environment): EASE, SMOOTH, DEC, THICK, HEM_HD, INSET, PEN=1 (the
 poke-through count, minutes), OVERRIDE='{json}' (a trial change to the
-recipe), DEBUG. The method and what each fix was for: sprints/S55.
+recipe), ARMPIT, BARE_RANGE, DEBUG. The method and what each fix was for: sprints/S55.
 """
 import math
 import os
@@ -788,8 +788,11 @@ def hd_garments(hi, rig):
             if v.name not in bones:
                 g.vertex_groups.remove(v)
         HIDE[name] = set(region)
-        # (only below the armpits: at the armhole the arm's weights are right)
-        stray = own_bones(g, r["kind"], min(K.bones["upper_arm.L"][0].z, K.bones["upper_arm.R"][0].z) - 0.1,
+        # (only below the armpits: at the armhole the arm's weights are right;
+        # a sleeveless top, up to ARMPIT under them: the side there, within the trunk's reach, is
+        # trunk cloth, and with the arm's weights the arm coming down dragged it
+        # out in a flap, black in the picture between arm and chest)
+        stray = own_bones(g, r["kind"], min(K.bones["upper_arm.L"][0].z, K.bones["upper_arm.R"][0].z) - (float(os.environ.get("ARMPIT", "0.02")) if armhole_x(K, r) is not None else 0.1),
                           sleeveless=armhole_x(K, r))
         if os.environ.get("DEBUG"):
             gn = {vg.index: vg.name for vg in g.vertex_groups}
@@ -858,7 +861,30 @@ def posed_hide(hi, g):
             continue
         add.append(v.index)
     hid.update(add)
-    print("[tick] posed poke hidden", g.name, len(add), flush=True)
+    # and back: skin hidden in the rest pose that no cloth covers once posed
+    # (the male's side under the sleeve, bared where the arm came down: the
+    # hole's sawtooth edge showed black between arm and chest)
+    # and the arm's own skin that only the chest's cloth faces (its inside,
+    # hanging by the chest: hidden in the rest pose, a sawtooth edge on the
+    # arm below the sleeve)
+    reach = float(os.environ.get("BARE_RANGE", "0.05"))
+    gg = {x.index: x.name for x in g.vertex_groups}
+    def on_arm(name):
+        return name.split(".")[0] in ("upper_arm", "forearm", "hand")
+    vlead = [on_arm(gg[max(v.groups, key=lambda x: x.weight).group]) if v.groups else False for v in gm_.vertices]
+    tri_arm = [vlead[lt.vertices[0]] for lt in gm_.loop_triangles]
+    back = []
+    for i in hid:
+        if i in add:
+            continue
+        v = me.vertices[i]
+        if cloth.ray_cast(v.co - v.normal * 0.0005, -v.normal, 0.01)[0] is not None:
+            continue   # cloth inside it: it would poke through
+        hit = cloth.ray_cast(v.co + v.normal * 0.0005, v.normal, reach)
+        if hit[0] is None or (on_arm(DOM[i]) and not tri_arm[hit[2]]):
+            back.append(i)
+    hid.difference_update(back)
+    print("[tick] posed poke hidden", g.name, len(add), "bared again", len(back), flush=True)
 
 
 def export_body(hi, gone, path):

@@ -376,6 +376,27 @@ Hojas rehechas en `~/codigo/temp/garments/sheets/s55b/` (`01`–`03` prenda a
 prenda, `04`–`05` el traje entero). Una pasada de seis prendas: ~100 s por
 coach; los trajes enteros, 4 min. Pendiente: el repaso del dueño.
 
+**El dueño (2026-12-04):** «en las axilas hay como algo negro, en el
+hombre». Eran dos cosas, arregladas en `hd_garment.py`:
+
+- **Kepika (sin mangas): una solapa a cada lado.** Hasta 10 cm bajo la
+  axila la prenda guardaba los pesos del brazo (en la sisa son los buenos):
+  la tela del costado, dentro del alcance del tronco, se iba con el brazo
+  al bajarlo y quedaba aplastada entre brazo y pecho, negra de sombra y
+  tinta. En un arriba sin mangas, esa tela toma los del tronco hasta 2 cm
+  bajo el hombro (`ARMPIT`); con mangas sigue como estaba (la manga se
+  rompía por debajo).
+- **Sedforme (con mangas): una cuña negra bajo la manga derecha.** No era
+  tela: el agujero de la piel oculta. La cara interior del brazo mira a la
+  tela del pecho, y en reposo el rayo la daba por tapada; posado, se veía
+  su borde en dientes de sierra. Tras posar, la piel oculta que ninguna
+  tela tapa vuelve, y la del brazo solo se oculta bajo tela del brazo
+  (`BARE_RANGE`, en `posed_hide`).
+
+Probé también a pegar al costado lo que sobresale bajo la axila: apenas
+movía nada y aplastaba los cuernos de la mujer; fuera. Hojas rehechas en
+`~/codigo/temp/garments/sheets/s55b/`.
+
 ### S55c — Al build y al combate
 
 - [x] `hd_garment.py` a `godot/tools/blender/characters/` (2026-12-04)
