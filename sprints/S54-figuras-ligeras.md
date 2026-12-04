@@ -1,6 +1,6 @@
 # S54 — Figuras ligeras: 3D para jugar, imagen para mirar
 
-**Planificado:** 2026-11-26 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** 🔵 en curso (2026-11-27): pasos 0–3 hechos; el 4 hecho (los cuatro menús con la imagen entera), el 5 (luchadores) hecho; quedan invocaciones y pies
+**Planificado:** 2026-11-26 · **Hito:** M5 — Release · **Tamaño:** L · **Estado:** ✅ cerrado (2026-12-04): los pasos 0–5, la web sin el 3D del coach en el arranque, las invocaciones con la reducción limpia y ningún pie flotando
 
 ## Por qué
 
@@ -645,3 +645,46 @@ build web, contra un servidor local en su propio espacio de red, a
 1280×720 y a 1920×1080 (con el cambio de tamaño en mitad del combate):
 las dos llegan a «¡Ya sabes pelear!». El script no arrancaba: al reescribir
 su cabecera el 2026-11-25 se perdieron sus `import`; vueltos a poner.
+
+### Las invocaciones con la reducción limpia (2026-12-04)
+
+`meshy_summon.py --reduce=clean` (la de los luchadores: `keep_high`,
+`reduce_clean` con MeshLab, UV nuevas y el color rehorneado del original);
+en `figures.json`, `reduce=clean`, `nearest=1` y `hd_src` = su `src`.
+
+- **Mejor:** el saco (8003) sin sus motas negras, la muñeca (8001), el
+  vudú (8002), el pollito (8005), la oveja (8006), el gólem (8007) y el
+  pangolín (8004) más limpios.
+- **El árbol (8009) se queda como estaba:** la reducción se comía las
+  hojitas verdes de la copa (piezas sueltas diminutas). Con la de antes,
+  el GLB sale idéntico al de hoy.
+- Hoja: `~/codigo/temp/summons/sheet-{1,2}.png` (antes | ahora, de frente
+  y en diagonal).
+
+### Los pies que quedaban (2026-12-04)
+
+- **Sram f** (flotaba en su paso): entre dos claves solo se devolvía la
+  figura al suelo si un pie quedaba «plantado»; ahora en todo fotograma de
+  un clip en el suelo (`rig_anims.keys`). Su paso queda a ±6 mm del suelo.
+- **Pollito y pangolín** (`creature_anims.py`): el suelo lo tocaban las
+  articulaciones del JSON, no la malla (su «pie» es toda la pierna de la
+  rodilla abajo: la distancia de la articulación a la suela cambia con la
+  rodilla; se hundían 3 cm y flotaban 1). Ahora la suela es el vértice más
+  bajo de los pies de la malla en cada pose (`meshy_summon.py` le pasa la
+  malla, `creature_anims.BODY`), en todo fotograma, las claves incluidas.
+- **`feet_check.py`:** «flota» mira ahora todos los vértices de los pies en
+  cada fotograma, no solo la suela del reposo (en una criatura, al girar la
+  pierna el punto más bajo es otro: daba falsos «flota»).
+- **Medida** (`feet_check.py` sobre las 35 figuras): **ninguna flota en
+  ningún clip.** Inclinaciones > 3° fuera de `walk`: la Sacrogrito f y el
+  Yopuka m en `melee` (15,5°, el talón de atrás en la estocada, ya visto
+  natural) y el pollito y el pangolín, cuya «inclinación» es la rodilla
+  doblada al agacharse (su hueso de pie es la pierna entera): la suela no
+  se despega.
+- **Comprobado:** `build.py characters` entero (`check.py` 0 fallos),
+  `run_tests.sh --headless` 1685/0, y los smokes `summon`, `fight`, `coach_look`, `coach_turn` y
+  `first_play` (con una cuenta nueva, 14/14).
+
+**S54 cerrado (2026-12-04).** Quedan anotados, del dueño (2026-11-27, «los
+arreglaremos en el futuro»): las chispas de los efectos de pelo en la
+imagen y las prendas vivas en 2D (la gelatina, el oro, la llama).

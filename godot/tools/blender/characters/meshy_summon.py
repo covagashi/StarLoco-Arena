@@ -6,6 +6,7 @@ rigid. Built at the fighters' 1.45 (the game scales each summon down).
 
     blender -b -P tools/blender/characters/meshy_summon.py -- <in.glb> <out.glb>
         --joints=<joints.json> [--head_r=<m>] [--tris=5000] [--tex=1024] [--debug=<dir>]
+        [--reduce=clean --hd_src=<original.glb> --nearest=1]
 
 --head_r: only what is that near the head bone's axis rides it rigidly (a
 golem's shoulder boulders reach above its head's base and must follow
@@ -15,6 +16,10 @@ nearest (a sack's flaps are fused to its sides, which must not lift).
 rides one bone whole, the one nearest it (a golem's rocks).
 --arm_max=<deg>: arm raises scale down so overhead is that many degrees
 (rig_anims.ARM_MAX; a sack's flaps fused to its sides).
+
+--reduce=clean (S54, as the fighters): the mesh made from --hd_src with
+MeshLab's collapse (no slivers), new UVs and its colour baked from the
+original (meshy_fighter.reduce_clean, unwrap_charts, bake_colour).
 
 The JSON names every joint of meshy_fighter.bones_from() (the common 20
 bones and rig_anims' 10 animations), or, with --shape=creature, the short
@@ -122,7 +127,18 @@ def main():
     creature = mf.OPT.get("shape") == "creature"
     ob = mf.load()
     mf.clean(ob)
-    mf.decimate(ob, int(mf.OPT["tris"]))
+    if mf.OPT["reduce"] == "clean":
+        # before anything moves: the original and the figure still line up
+        high = mf.keep_high(ob)
+        mf.reduce_clean(ob, high, int(mf.OPT["tris"]))
+        neck = raw.get("neck") or raw.get("head") or raw.get("top")
+        mf.unwrap_charts(ob, int(mf.OPT["tex"]), neck[2] if neck else None)
+        mf.bake_colour(ob, high, int(mf.OPT["tex"]))
+        hm = high.data
+        bpy.data.objects.remove(high)
+        bpy.data.meshes.remove(hm)
+    else:
+        mf.decimate(ob, int(mf.OPT["tris"]))
     mf.shrink_textures(ob, int(mf.OPT["tex"]))
     if creature:
         B = creature_anims.bones_from(raw)
@@ -141,6 +157,7 @@ def main():
     if mf.OPT.get("rigid_islands"):
         rigid_islands(ob, rig, float(mf.OPT["rigid_islands"]))
     if creature:
+        creature_anims.BODY = ob   # the soles from the mesh
         creature_anims.animate(rig)
     else:
         rig_anims.ANKLE = (J["foot.L"].z + J["foot.R"].z) / 2

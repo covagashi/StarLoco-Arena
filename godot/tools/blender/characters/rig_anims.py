@@ -136,10 +136,16 @@ def keys(rig, name, frames, loop):
         if kw.get("z") or kw.get("fall"):
             continue
         bpy.context.scene.frame_set(f)
-        if plant(rig, kw):
-            drop(rig, -sole(rig))
-            for S in "LR":
-                rig.pose.bones[f"foot.{S}"].keyframe_insert("rotation_quaternion", frame=f)
+        planted = plant(rig, kw)
+        # and back on the floor even with no foot planted (S54: between two
+        # keys the interpolation lifted both soles: the Sram f floated 8
+        # frames of its walk)
+        s = sole(rig)
+        if planted or abs(s) > 1e-4:
+            drop(rig, -s)
+            if planted:
+                for S in "LR":
+                    rig.pose.bones[f"foot.{S}"].keyframe_insert("rotation_quaternion", frame=f)
             rig.pose.bones["root"].keyframe_insert("location", frame=f)
     track = rig.animation_data.nla_tracks.new()
     track.name = name + ("_loop" if loop else "")

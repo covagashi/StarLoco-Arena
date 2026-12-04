@@ -21,6 +21,12 @@ import rig_anims
 from rig_anims import X_AX, Y_AX, Z_AX, mix
 
 REST = rig_anims.REST
+# S54: the mesh (meshy_summon.py sets it): the soles that go on the floor
+# are its lowest foot vertices in each pose, not the toe joints (that bone
+# is the whole lower leg: the joint's height over the sole changes with the
+# knee; the chick and the pangolin sank 3 cm and floated 1)
+BODY = None
+_FEET = []
 
 
 def bones_from(J):
@@ -83,7 +89,18 @@ def set_pose(rig, kw):
 
 
 def sole(rig):
-    return min(rig.pose.bones[f"foot.{i}"].tail.z for i in legs(rig))
+    if BODY is None:
+        return min(rig.pose.bones[f"foot.{i}"].tail.z for i in legs(rig))
+    if not _FEET:
+        ids = {g.index for g in BODY.vertex_groups if g.name.startswith("foot.")}
+        _FEET.extend(v.index for v in BODY.data.vertices if any(e.group in ids and e.weight > 0.5 for e in v.groups))
+    bpy.context.view_layer.update()
+    ev = BODY.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me = ev.to_mesh()
+    mw = BODY.matrix_world
+    lo = min((mw @ me.vertices[i].co).z for i in _FEET)
+    ev.to_mesh_clear()
+    return lo
 
 
 def keys(rig, name, frames, loop):
@@ -100,6 +117,18 @@ def keys(rig, name, frames, loop):
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=f)
             pb.keyframe_insert("location", frame=f)
+    # S54: every frame, the keys' too, once they are all in (measured on the
+    # mesh as the animation plays it; between the keys the interpolation
+    # lifted the soles: floats in cast, hit and walk)
+    for f in range(int(frames[0][0]), int(frames[-1][0]) + 1):
+        kw = rig_anims.between(frames, f)
+        if kw.get("z") or kw.get("fall") or kw.get("fall_roll"):
+            continue
+        bpy.context.scene.frame_set(f)
+        s = sole(rig)
+        if abs(s) > 1e-4:
+            rig_anims.drop(rig, -s)
+            rig.pose.bones["root"].keyframe_insert("location", frame=f)
     track = rig.animation_data.nla_tracks.new()
     track.name = name + ("_loop" if loop else "")
     strip = track.strips.new(track.name, int(frames[0][0]), act)

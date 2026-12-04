@@ -2,7 +2,8 @@
 every clip: each foot standing on the floor (its lowest point within 3 cm
 of it) and how far its sole tips from the rest (degrees, ignoring where it
 points; not in "die", lying on its back), and whether the figure floats
-(both feet off the floor on a frame of a clip that stays on the ground).
+(both feet off the floor on a frame of a clip that stays on the ground:
+every vertex the foot bones lead, not only the sole).
 
     blender -b -P tools/blender/characters/feet_check.py -- <figure.glb> [more.glb…] [--json=out.json]
 
@@ -43,9 +44,10 @@ def measure(path):
         print(f"[feet] {path.rsplit('/', 1)[-1]} no feet, skipped")
         return {}
     me = ob.data
-    soles = {}
+    soles, whole = {}, {}
     for S in "LR":
         idx = foot_verts(ob, S)
+        whole[S] = list(idx)
         idx.sort(key=lambda i: (ob.matrix_world @ me.vertices[i].co).z)
         soles[S] = idx[:max(3, len(idx) * 15 // 100)]
     rest = {S: rig.data.bones[f"foot.{S}"].matrix_local.to_3x3() for S in "LR"}
@@ -67,8 +69,12 @@ def measure(path):
             em = ev.to_mesh()
             mw = ob.matrix_world
             low = {S: min((mw @ em.vertices[i].co).z for i in soles[S]) for S in "LR"}
+            # floating: nothing of either foot on the floor (S54: not only the
+            # rest pose's sole; a creature's foot bone is its whole lower leg,
+            # and as it turns another point of it is the lowest)
+            bottom = min(min((mw @ em.vertices[i].co).z for i in whole[S]) for S in "LR")
             ev.to_mesh_clear()
-            if min(low.values()) > FLOAT and not act.name.split("_")[0] in AIRBORNE:
+            if bottom > FLOAT and not act.name.split("_")[0] in AIRBORNE:
                 floating.append(f)
             if act.name.startswith("die"):
                 continue   # lying on its back

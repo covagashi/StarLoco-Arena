@@ -308,56 +308,79 @@
   "summon_8001": {
    "script": "meshy_summon.py",
    "src": "invocacion_8001",
-   "opts": {},
-   "joints": true
+   "opts": {
+    "reduce": "clean",
+    "nearest": "1"
+   },
+   "joints": true,
+   "hd_src": "invocacion_8001"
   },
   "summon_8002": {
    "script": "meshy_summon.py",
    "src": "invocacion_8002",
-   "opts": {},
-   "joints": true
+   "opts": {
+    "reduce": "clean",
+    "nearest": "1"
+   },
+   "joints": true,
+   "hd_src": "invocacion_8002"
   },
   "summon_8003": {
    "script": "meshy_summon.py",
    "src": "invocacion_8003",
    "opts": {
     "strict_arms": "1",
-    "arm_max": "110"
+    "arm_max": "110",
+    "reduce": "clean",
+    "nearest": "1"
    },
-   "joints": true
+   "joints": true,
+   "hd_src": "invocacion_8003"
   },
   "summon_8004": {
    "script": "meshy_summon.py",
    "src": "invocacion_8004",
    "opts": {
-    "shape": "creature"
+    "shape": "creature",
+    "reduce": "clean",
+    "nearest": "1"
    },
-   "joints": true
+   "joints": true,
+   "hd_src": "invocacion_8004"
   },
   "summon_8005": {
    "script": "meshy_summon.py",
    "src": "invocacion_8005",
    "opts": {
-    "shape": "creature"
+    "shape": "creature",
+    "reduce": "clean",
+    "nearest": "1"
    },
-   "joints": true
+   "joints": true,
+   "hd_src": "invocacion_8005"
   },
   "summon_8006": {
    "script": "meshy_summon.py",
    "src": "invocacion_8006",
    "opts": {
-    "shape": "creature"
+    "shape": "creature",
+    "reduce": "clean",
+    "nearest": "1"
    },
-   "joints": true
+   "joints": true,
+   "hd_src": "invocacion_8006"
   },
   "summon_8007": {
    "script": "meshy_summon.py",
    "src": "invocacion_8007",
    "opts": {
     "head_r": "0.2",
-    "rigid_islands": "0.2"
+    "rigid_islands": "0.2",
+    "reduce": "clean",
+    "nearest": "1"
    },
-   "joints": true
+   "joints": true,
+   "hd_src": "invocacion_8007"
   },
   "summon_8009": {
    "script": "meshy_summon.py",
