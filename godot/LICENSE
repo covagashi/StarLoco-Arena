@@ -1,13 +1,16 @@
 Copyright (c) 2026 Daviaan. All rights reserved.
 
-The Godot client in this directory (godot/: its code, scenes, scripts, tools,
-tests and the project's own art and texts) is proprietary. It is NOT covered
+The Godot client in this directory (godot/) is proprietary: its code, scenes,
+scripts, tools and tests, and all of the game's own content (the art sources
+under art/, including the Meshy originals, 3D models, textures, characters,
+garments, equipment, arenas, portraits, icons and UI art; the built assets
+under assets/; sounds and music; texts and translations). It is NOT covered
 by the MIT License in the repository root, which applies to the Go server
-under server/ only.
+under server/ only (except server/content/, see its own LICENSE).
 
-No permission is granted to copy, modify, distribute, sublicense or sell any
-part of it, in source or compiled form, without the copyright holder's prior
-written permission. Viewing it in this repository grants no licence.
+No permission is granted to copy, modify, distribute, sublicense, sell or use
+any part of it, in source or compiled form, including for training or in
+other projects, without the copyright holder's prior written permission.
+Viewing it in this public repository grants no licence.
 
-The git-ignored godot/assets/ content converted from the retail client is
-not part of this work and is not distributed (see ../DISCLAIMER.md).
+Third-party fonts and tools keep their own licences; see art/CREDITS.md.

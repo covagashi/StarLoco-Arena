@@ -6,13 +6,20 @@ Go server** and a **from-scratch Godot 4 client** (players see the game as
 February 2012 retail build (rev 72909) of Ankama's card arena game — and is
 moving to its own art, cards and texts.
 
+> ©️ **Copyright.** The Godot client (`godot/`: code, scenes, tools, and all of
+> Pippop Arena's art, models, characters, arenas, sounds and texts) and the game
+> data (`server/content/`) are **© 2026 Daviaan, all rights reserved**. They are
+> public here so people can read them, **not** so they can reuse them: no copying,
+> redistribution, modification or use in other projects without written
+> permission. See [`godot/LICENSE`](./godot/LICENSE) and [`NOTICE`](./NOTICE).
+> Only the Go server (`server/`, except `server/content/`) is MIT.
+
 > 🎨 **No retail client any more (2026-10-25).** The decompiled retail client,
 > the reverse-engineering tooling and the scripts that converted retail art
 > were removed from this branch; they are in git history only. The Godot
-> client is getting its own art (milestone M7, see [`sprints/`](./sprints)).
-> Until that lands, a fresh clone has **no game art**: the server runs and
-> its tests pass, the client's headless tests pass, but there is nothing
-> playable to download yet.
+> client has its own art (milestone M7, see [`sprints/`](./sprints)): the
+> sources are under `godot/art/`, and `python3 godot/tools/art/build.py`
+> builds what the game loads.
 
 > 🌿 **Branches.** This is the **`v2.70`** branch. The 2006-era **2.04b** line
 > (a different client and a different Go server) lives on the **`v2.04`** branch.
@@ -56,7 +63,7 @@ off with `update_check: enabled: false` in `config.yaml`.
 |---|---|---|
 | 🖥️ **Server** | The Go program the game client connects to. Accounts, chat, matchmaking, teams, full fights. | ✅ Yes — `server/` |
 | 🗃️ **Game data** | The game's own cards, spells and rules, embedded in the server. Proprietary, all rights reserved. | ✅ Yes — `server/content/` |
-| 🕹️ **Godot client** | The game client players use (login, lobby, fights). Proprietary, all rights reserved. | ✅ Yes — `godot/` (code; its art is being redone, see above) |
+| 🕹️ **Godot client** | The game client players use (login, lobby, fights). Proprietary, all rights reserved. | ✅ Yes — `godot/` (code and its own art) |
 
 > ⚖️ **Nothing from the retail client.** Since sprint S43 the game reads only
 > its own data and art; nothing in this project links to a copy of the retail
