@@ -1,6 +1,6 @@
 # S45 — Lavado de cara de la interfaz
 
-**Planificado:** 2026-11-12 · **Hito:** M7 — Arte propio · **Tamaño:** L · **Estado:** 🔵 en curso (fase 1 hecha, 2026-11-12)
+**Planificado:** 2026-11-12 · **Hito:** M7 — Arte propio · **Tamaño:** L · **Estado:** ✅ cerrado (2026-12-04, dueño: el estilo B ya está en todo el cliente)
 
 ## Por qué
 

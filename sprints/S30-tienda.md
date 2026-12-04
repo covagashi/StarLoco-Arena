@@ -1,6 +1,6 @@
 # S30 — Tienda
 
-**Planificado:** 2026-10-25 · **Hito:** M5 — Release 1.0 · **Tamaño:** L · **Estado:** ⚪ esbozo (después de S16)
+**Planificado:** 2026-10-25 · **Hito:** M5 — Release 1.0 · **Tamaño:** L · **Estado:** ⚪ esbozo: solo si hay jugadores (dueño, 2026-12-04)
 
 ## Objetivo
 

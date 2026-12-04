@@ -1,6 +1,6 @@
 # S03 — Base en Linux headless
 
-**Planificado:** 2026-10-16 · **Hito:** M1 — Jugable de punta a punta · **Tamaño:** S · **Estado:** 🟡 a la espera del dueño — la CI no se dispara (ver el final)
+**Planificado:** 2026-10-16 · **Hito:** M1 — Jugable de punta a punta · **Tamaño:** S · **Estado:** ✅ cerrado (2026-12-04, dueño: «está hecho»)
 
 ## Objetivo
 

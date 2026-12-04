@@ -69,7 +69,7 @@ Linux y Windows).
 |---|---|---|---|---|
 | [S01](./S01-client-test-net.md) | — | — | 🟢 cerrado | Red de pruebas del cliente + raíz de assets (B-173, B-174, B-175) |
 | [S02](./S02-studio-tooling.md) | — | — | 🟢 cerrado | Tooling del stack en el studio: pnpm, oxlint, oxfmt, knip, lane de CI |
-| [S03](./S03-base-linux.md) | M1 | S | 🟡 a la espera del dueño (CI) | Base en Linux headless: Godot, render con xvfb, tests portables, CI viva |
+| [S03](./S03-base-linux.md) | M1 | S | 🟢 cerrado (2026-12-04) | Base en Linux headless: Godot, render con xvfb, tests portables, CI viva |
 | [S04](./S04-fight-maps-1bit.md) | M2 | M | ⛔ abandonado (dueño, 2026-10-24) | Mapas de pelea en 1 bit: quitado; se queda el color retail por elemento |
 | [S17](./S17-fight-hud.md) | M2 | M | 🟢 cerrado | HUD de combate estilo Krosmaster: la info del luchador en su carta, no sobre el mapa |
 | [S05](./S05-lobby-services.md) | M1 | M | 🟢 cerrado | Lo que se perdió con el hall: Card Master, Zaap, correo, cementerio, fusión, NPCs |
@@ -106,7 +106,7 @@ Linux y Windows).
 | [S36](./S36-arenas.md) | M7 | L | 🟢 cerrado (2026-11-04) | Arenas: **6 para el prototipo** (1–6), montadas por el dueño con nuestros assets kiln + loom y el editor; el combate las dibuja en 3D y el servidor sortea solo entre ellas. Las 7–12, más adelante. Quitar `MapGfx` y los `.jar` va en [S43](./S43-sin-cliente-antiguo.md) |
 | [S42](./S42-archivo-de-arenas.md) | M7 | S | 🟢 cerrado (2026-11-04, backup verificado en el RAID) | Archivo de las 47 arenas en PNG y JSON, fuera del repo y con dos copias; las herramientas de inventario lo leen sin el cliente antiguo |
 | [S37](./S37-vfx.md) | M7 | M | ✅ cerrado 2026-11-12 | Librería de VFX propia (9 formas × 5 elementos), cada hechizo por datos, `XpsFx` fuera; prendas vivas; efectos de pelo como cosmético (la venta, en S30) |
-| [S45](./S45-lavado-de-cara.md) | M7 | L | 🟡 a la espera del dueño (estilo B en todo el cliente; revisar) | Lavado de cara de la interfaz: sensación de juego (tinta, cintas, papel, medallones, losetas ilustradas), fuentes Lilita One + Nunito, el HUD de combate de la maqueta |
+| [S45](./S45-lavado-de-cara.md) | M7 | L | 🟢 cerrado (2026-12-04: estilo B en todo el cliente) | Lavado de cara de la interfaz: sensación de juego (tinta, cintas, papel, medallones, losetas ilustradas), fuentes Lilita One + Nunito, el HUD de combate de la maqueta |
 | [S38](./S38-cartas-e-iconos.md) | M7 | L | ✅ cerrado (2026-11-14: S38b — iconos del coach, logros y monedas, retratos y diálogo de NPC animados, plantilla de carta B pulida, paneles sin retail) | Cartas (plantilla + ilustración por familia), iconos, retratos, fuentes |
 | [S39](./S39-sonido-y-musica.md) | M7 | M | ✅ cerrado (2026-11-14; el borrado de `sounds/` y `musics/` retail pasa a S43; el audio nuevo, con chirp) | Sonido y música propios: interfaz y combate (Kenney CC0), hechizos sintetizados por forma y elemento, música de OpenGameArt (lobby CC-BY con crédito, combate CC0) |
 | [S40](./S40-cartas-propias.md) | M7 | L | ✅ cerrado (2026-11-15: cartas en `server/content/` (reservado), topes iguales por rareza, presupuesto por liga, 1 de 3 cada 3/5 victorias, garantía en el botín, valores comprobados IA contra IA; la IA ya no se queda a tiro sin atacar) | Cartas propias: diseño y datos fuera del retail |
@@ -115,7 +115,7 @@ Linux y Windows).
 | [S48](./S48-deuda-tecnica.md) | — | M | ✅ cerrado (2026-11-19) | Deuda técnica del BACKLOG: logros imposibles, `totems_smoke`, B-189 (el árbol tapa al luchador), funciones del studio sin uso |
 | [S49](./S49-jugar-y-depurar.md) | — | M | ✅ cerrado (2026-11-20) | Jugar y depurar: los 48 smokes sembrados y 600 combates IA; B-191, B-192 |
 | [S50](./S50-plazas-de-luchador.md) | — | S | ✅ cerrado (2026-11-20; qué da cada plaza, pendiente) | Plazas de luchador: 8 de serie, hasta 10 ganadas por eventos, Historia y Élite juntos |
-| [S51](./S51-itchio.md) | M5 | S | 🟡 en curso (código listo; falta la página de itch.io, del dueño) | itch.io: solo el cliente web, que juega en `wss://alfa-pippop.covaga.dev/ws`; sin builds de escritorio; el dominio redirige a itch |
+| [S51](./S51-itchio.md) | M5 | S | 🟢 cerrado (2026-12-04: la página de itch.io, hecha) | itch.io: solo el cliente web, que juega en `wss://alfa-pippop.covaga.dev/ws`; sin builds de escritorio; el dominio redirige a itch |
 | [S52](./S52-practica-guiada.md) | M5 | M | ✅ cerrado (2026-11-25) | Práctica guiada de Nilo: dentro del combate, paso a paso, bocadillo con su retrato y parpadeo en lo que hay que tocar |
 | [S53](./S53-primera-partida.md) | M5 | L | 🔵 en curso (2026-11-25; A4 hecho, A5 pasa a S54) | La primera partida de verdad: la lista del dueño jugando la alfa en itch (tutorial forzado y corto, combate legible, conexión, diálogos, mallas, arena 2) y cerrar con una partida entera como jugador nuevo |
 | [S54](./S54-figuras-ligeras.md) | M5 | L | ✅ cerrado (2026-12-04): figuras de 5k en combate, imagen en los menús, la web más ligera, invocaciones limpias, ningún pie flotando | Figuras ligeras: 3D de 5k en combate e imagen renderizada del original en los menús (capas de piel, pelo y prendas); pies planos; documento del pipeline de figuras; los luchadores (A5) por la misma receta |
@@ -123,9 +123,9 @@ Linux y Windows).
 | [S41](./S41-textos-propios.md) | M7 | M | ✅ cerrado (2026-11-15: textos propios en `content_<lang>.json`; clases, hechizos, cartas, diálogos, logros y eventos renombrados; el cliente ya no lee textos retail) | Textos propios en es/en/fr |
 | [S43](./S43-sin-cliente-antiguo.md) | M7 | M | 🟢 cerrado (2026-11-15: nada lee ya el cliente antiguo; `data-dist`, los `.jar` y los lectores retail, borrados) | Sin el cliente antiguo: servidor y combate ya no leen `.jar` de arenas (6 propias embebidas, forma base congelada en `godot/art/shapes/`); faltan la prueba sin retail y el borrado de `godot/assets/` retail y `data-dist`, tras S35 y S37–S41 |
 | [S44](./S44-cliente-web.md) | M5 | M | 🟢 cerrado (2026-11-15: demo en https://140.238.172.196/, cuenta demo, combate entero en Chromium y Firefox, primera carga 34,5 MB; lo pendiente en BACKLOG §13) | Cliente web: la demo en el navegador por WebSocket, con cuenta demo sin registro, primera carga ≤ 50 MB, ≤ 500 MB de pestaña para que funcione en equipos de 2 GB |
-| [S16](./S16-release-1.0.md) | M5 | M | ⏸ en pausa (dueño, 2026-10-25: hasta cambiar los assets) | Release pública 1.0: pipeline, instancia segura, docs, legal |
+| [S16](./S16-release-1.0.md) | M5 | M | ⚪ pendiente (dueño, 2026-12-04) | Anunciar que estamos en alfa; lo de la release 1.0 (pipeline, instancia segura, legal), esbozo para más adelante |
 | [S31](./S31-assets-sin-usar.md) | M5 | M | 🟢 cerrado | Fuera los assets sin usar: 435 de 823 MB; quedan 47 mapas, 38 muñecos y 2.395 animaciones; etapa `prune` en el generador |
-| [S30](./S30-tienda.md) | M5 | L | ⚪ esbozo (después de S16) | Tienda: cosméticos con pesetas y compras con dinero real, sin pagar para ganar |
+| [S30](./S30-tienda.md) | M5 | L | ⚪ esbozo: solo si hay jugadores | Tienda: cosméticos con pesetas y compras con dinero real, sin pagar para ganar |
 
 Estados: ⚪ esbozo / ⚪ detallado (planificado) · 🟡 siguiente o abierto · ⏸ en pausa · 🟢 cerrado.
 La tabla va en **orden de ejecución**; el número de un sprint es el de su

@@ -1,6 +1,11 @@
 # S16 — Release pública 1.0
 
-**Planificado:** 2026-10-16 · **Hito:** M5 — Release 1.0 · **Tamaño:** M · **Estado:** ⏸ en pausa
+**Planificado:** 2026-10-16 · **Hito:** M5 — Release 1.0 · **Tamaño:** M · **Estado:** ⚪ pendiente: anunciar que estamos en alfa (dueño, 2026-12-04)
+
+> **Dueño (2026-12-04):** «el S16 es para decir que estamos en alfa»: el
+> sprint pasa a ser el anuncio de la alfa (la demo web en itch.io, contra
+> `alfa-pippop.covaga.dev`). Lo de abajo (release 1.0 empaquetada, instancia
+> endurecida, legal) queda como esbozo para cuando toque la 1.0.
 
 > **Aplazado por completo (dueño, 2026-10-25):** no se toca nada de este sprint
 > hasta que se cambien los assets. Al volver, revisar el esbozo entero: el

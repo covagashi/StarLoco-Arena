@@ -1,6 +1,6 @@
 # S51 — Pippop Arena en itch.io
 
-**Planificado:** 2026-11-24 · **Hito:** M5 — Release · **Tamaño:** S · **Estado:** 🟡 en curso (el código está listo; falta la página de itch.io, del dueño)
+**Planificado:** 2026-11-24 · **Hito:** M5 — Release · **Tamaño:** S · **Estado:** ✅ cerrado (2026-12-04, dueño: la página de itch.io está hecha)
 
 ## Decisión del dueño (2026-11-24)
 
