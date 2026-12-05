@@ -245,9 +245,17 @@ es/en/fr (`~/codigo/capturas/s51/invitado/`).
 - **Comprobado:** `first_play_test.mjs` con ese build contra
   `wss://alfa-pippop.covaga.dev/ws` (producción): la partida entera, hasta
   «¡Ya sabes pelear!».
-- **El Worker, sin la redirección:** la página de itch.io sigue en
+- **El Worker, con la redirección (2026-12-05, al publicar el dueño la
+  página):** `ITCH` = la página de itch, subido por la API. Comprobado:
+  `alfa-pippop.covaga.dev/` y cualquier otra ruta → 302 a itch; `/ws` →
+  101 (el WebSocket sigue pasando al servidor). Y desde el propio marco de
+  itch (`html-classic.itch.zone`, build 2601674): carga en ~25 s, JUGAR crea
+  la cuenta demo contra producción y llega a «Crea tu jefe».
+- Queda de S51: que Caddy redirija también la IP directa
+  (`https://140.238.172.196/`) salvo `/ws` y `/health`.
+- (Antes, el mismo día: el Worker sin la redirección, la página de itch.io sigue en
   borrador (la API: `published: false`; anónimo, 404). Con `ITCH` relleno
   el dominio mandaría a todos a un 404. Falta que el dueño la publique
   (Edit game → Visibility → Public); luego, `ITCH` y desplegar (la sesión
   de wrangler se renueva con su `refresh_token`; subida por la API, como el
-  2026-11-16).
+  2026-11-16).)

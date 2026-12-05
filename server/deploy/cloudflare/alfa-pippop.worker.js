@@ -8,7 +8,7 @@
 // A name, not the address: Cloudflare refuses a Worker fetch to a bare IP
 // (error 1003). sslip.io answers that name with the address in it.
 const ORIGIN = "https://140-238-172-196.sslip.io";
-const ITCH = "";
+const ITCH = "https://covagashi.itch.io/pippop-arena";
 
 export default {
   async fetch(request) {
