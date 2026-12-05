@@ -227,3 +227,27 @@ es/en/fr (`~/codigo/capturas/s51/invitado/`).
 - Nota: dentro del iframe de itch.io el navegador guarda los datos del juego
   aparte, así que la cuenta demo puede perderse con más facilidad
   (BACKLOG §13: pasar la cuenta demo a correo y contraseña).
+
+## Despliegue de S53–S55 (2026-12-05)
+
+- **oracle-2:** imagen `dofusarena-2.70:s55` (`~/arena-s55/build`, binario
+  estático de `3303c7f1`, la misma `config.oracle.yaml`), contenedor
+  `deploy-arena-1` con los mismos volúmenes, puertos y variables;
+  `/health` 200. **Volver atrás:** base en
+  `~/arena-s55/arena.db.bak-2026-12-05` (copiada con el servidor parado),
+  contenedor anterior parado como `deploy-arena-1-s52`, web anterior en
+  `~/arena-s55/web-prev-s53`.
+- **Web del servidor** (`/srv/pippop-demo`, la que pasa el Worker): el mismo
+  export que itch, con los `.gz` rehechos (el `index.html.gz` era del
+  11-21, más viejo que su `index.html`).
+- **itch.io:** `butler push … :web --userversion s55-3303c7f1` (sin los
+  `.gz`) → build #2601674, procesado.
+- **Comprobado:** `first_play_test.mjs` con ese build contra
+  `wss://alfa-pippop.covaga.dev/ws` (producción): la partida entera, hasta
+  «¡Ya sabes pelear!».
+- **El Worker, sin la redirección:** la página de itch.io sigue en
+  borrador (la API: `published: false`; anónimo, 404). Con `ITCH` relleno
+  el dominio mandaría a todos a un 404. Falta que el dueño la publique
+  (Edit game → Visibility → Public); luego, `ITCH` y desplegar (la sesión
+  de wrangler se renueva con su `refresh_token`; subida por la API, como el
+  2026-11-16).
