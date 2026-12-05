@@ -220,10 +220,9 @@ es/en/fr (`~/codigo/capturas/s51/invitado/`).
       **Volver atrás:** base en `~/arena-s52/arena.db.bak-2026-11-25`
       (copiada con el servidor parado), contenedor anterior parado como
       `deploy-arena-1-s50`, web anterior en `~/arena-s52/web-prev-s50`.
-- [ ] **Dueño:** hacerla pública (Edit game → Visibility → Public).
-- [ ] Poner la URL en `ITCH` del Worker y desplegarlo; en oracle-2, que
-      Caddy redirija también la IP directa (`https://140.238.172.196/`)
-      salvo `/ws`.
+- [x] **Dueño:** hacerla pública (2026-12-05).
+- [x] Poner la URL en `ITCH` del Worker y desplegarlo; en oracle-2, que
+      Caddy redirija también la IP directa salvo `/ws` (2026-12-05, abajo).
 - Nota: dentro del iframe de itch.io el navegador guarda los datos del juego
   aparte, así que la cuenta demo puede perderse con más facilidad
   (BACKLOG §13: pasar la cuenta demo a correo y contraseña).
@@ -251,8 +250,11 @@ es/en/fr (`~/codigo/capturas/s51/invitado/`).
   101 (el WebSocket sigue pasando al servidor). Y desde el propio marco de
   itch (`html-classic.itch.zone`, build 2601674): carga en ~25 s, JUGAR crea
   la cuenta demo contra producción y llega a «Crea tu jefe».
-- Queda de S51: que Caddy redirija también la IP directa
-  (`https://140.238.172.196/`) salvo `/ws` y `/health`.
+- **Caddy (oracle-2):** la IP directa y `140-238-172-196.sslip.io` también
+  redirigen a itch salvo `/ws` (copia en `/etc/caddy/Caddyfile.bak-2026-12-05`;
+  `caddy validate` y recarga). La web de `/srv/pippop-demo` ya no se sirve.
+  Ojo: ese bloque servía los `.gz` precomprimidos, así que el
+  `index.html.gz` viejo daba la página del 11-21.
 - (Antes, el mismo día: el Worker sin la redirección, la página de itch.io sigue en
   borrador (la API: `published: false`; anónimo, 404). Con `ITCH` relleno
   el dominio mandaría a todos a un 404. Falta que el dueño la publique
