@@ -57,6 +57,7 @@ semanas): es **un tema con criterio de cierre**. El tamaño (S/M/L) es orientati
 | **M6 — Un juego de hoy** | un game-loop actual: lo roto arreglado, una puerta por modo, paneles con respuesta, NPCs con cara y un combate que se explica. Va **antes** de M5 (dueño, 2026-10-24: "no está preparado para los últimos sprints") | S20, S20B, S21, S22, S23, S24, S26, S28, S25, S29, S27 |
 | **M7 — Arte propio** | nada del retail: arte, efectos y sonido propios con un pipeline nuevo y muchas menos animaciones (dueño, 2026-10-25). Va antes de S16, que esperaba justo a cambiar los assets | S32–S43 (arte, luego cartas, luego textos; S43 corta el cliente antiguo) |
 | **M5 — Release 1.0** | demo web pública (dueño, 2026-11-04), luego cliente empaquetado e instancia pública | S44, S15, S16, S30 |
+| **Debug-Alfa** | pulido crítico tras probar la alfa real (2026-12-06): acceso directo sin itch.io, colores/tooltips, combate legible, equipo unificado sin heridas/cansancio, matchmaking 20 s→IA con 200 IAs, navegación sin redundancias (Constelaciones mejoradas, fuera Clanes y Chat) y tutorial/ayudas | S56, S57, S58, S59, S60, S61 |
 
 
 Si se quiere gente probando antes de la 1.0, el sitio natural para una **beta
@@ -120,6 +121,12 @@ Linux y Windows).
 | [S53](./S53-primera-partida.md) | M5 | L | 🔵 en curso (2026-11-25; A4 hecho, A5 pasa a S54) | La primera partida de verdad: la lista del dueño jugando la alfa en itch (tutorial forzado y corto, combate legible, conexión, diálogos, mallas, arena 2) y cerrar con una partida entera como jugador nuevo |
 | [S54](./S54-figuras-ligeras.md) | M5 | L | ✅ cerrado (2026-12-04): figuras de 5k en combate, imagen en los menús, la web más ligera, invocaciones limpias, ningún pie flotando | Figuras ligeras: 3D de 5k en combate e imagen renderizada del original en los menús (capas de piel, pelo y prendas); pies planos; documento del pipeline de figuras; los luchadores (A5) por la misma receta |
 | [S55](./S55-afinar-piezas.md) | M5 | L | ✅ cerrado para la demo (2026-12-04: kepika y sedforme en menús y combate; las otras 98 prendas ocultas; qué piezas rígidas rehacer, del dueño) | Afinar la ropa del coach y las piezas, una a una: blender-clothing sobre el original, color bien pintado, simulación de tela para lo suelto, hoja por prenda |
+| [S56](./S56-debug-alfa-acceso-y-ui.md) | Debug-Alfa | M | ⚪ detallado | Debug-alfa 1: acceso directo en `alfa-pippop.covaga.dev` sin itch.io, muñecos fijos hasta hover, tooltips legibles, contraste de botones y Temporada 1 |
+| [S57](./S57-debug-alfa-combate-y-resultado.md) | Debug-Alfa | L | ⚪ detallado | Debug-alfa 2: splash de carga de arena, zoom inicial, banners fuera del centro, perspectiva del coach y marcos de baldosas, suelo no tapa al PJ, caminar hacia su dirección + reacción procedural (Euphoria ligero), rediseño de resultado de combate |
+| [S58](./S58-debug-alfa-equipos-y-hechizos.md) | Debug-Alfa | L | ⚪ detallado | Debug-alfa 3: unificar equipo Historia+Élite (Opción A: sin heridas/cansancio/muertes ni Cementerio + balance de ítems), arreglar creación de equipos + tutorial hechizos/cartas, rehacer «Hechizos y cartas» |
+| [S59](./S59-debug-alfa-matchmaking-ia.md) | Debug-Alfa | M | ⚪ detallado | Debug-alfa 4: matchmaking único (20 s → 200 coaches IA, tope 90 s) + NPC-lore de Historia integrados sin repetirse al superarlos, cerrar modal al buscar combate |
+| [S60](./S60-debug-alfa-navegacion-y-poda.md) | Debug-Alfa | L | ⚪ detallado | Debug-alfa 5: navegación sin redundancias, Constelaciones mejoradas visualmente, quitar 100 % Clanes, Chat, menú de Fantasmas y menú de Replays |
+| [S61](./S61-debug-alfa-tutorial-y-ayuda.md) | Debug-Alfa | M | ⚪ detallado | Debug-alfa 6: mejora del tutorial sobre el flujo final y reescritura de los mensajes de ayuda que no explican nada |
 | [S41](./S41-textos-propios.md) | M7 | M | ✅ cerrado (2026-11-15: textos propios en `content_<lang>.json`; clases, hechizos, cartas, diálogos, logros y eventos renombrados; el cliente ya no lee textos retail) | Textos propios en es/en/fr |
 | [S43](./S43-sin-cliente-antiguo.md) | M7 | M | 🟢 cerrado (2026-11-15: nada lee ya el cliente antiguo; `data-dist`, los `.jar` y los lectores retail, borrados) | Sin el cliente antiguo: servidor y combate ya no leen `.jar` de arenas (6 propias embebidas, forma base congelada en `godot/art/shapes/`); faltan la prueba sin retail y el borrado de `godot/assets/` retail y `data-dist`, tras S35 y S37–S41 |
 | [S44](./S44-cliente-web.md) | M5 | M | 🟢 cerrado (2026-11-15: demo en https://140.238.172.196/, cuenta demo, combate entero en Chromium y Firefox, primera carga 34,5 MB; lo pendiente en BACKLOG §13) | Cliente web: la demo en el navegador por WebSocket, con cuenta demo sin registro, primera carga ≤ 50 MB, ≤ 500 MB de pestaña para que funcione en equipos de 2 GB |
@@ -155,6 +162,10 @@ afectado trabaja con la opción marcada como *por defecto*.
 | ¿Cómo consigue el jugador los assets? (generador incluido en la release) | S15 | generador incluido |
 | ¿JS en el portal web? | S16 | sin JS |
 | ¿Seguir publicando `data-dist/` y `client/decompiled/`? | S16 | sin cambios |
+| Constelaciones: ¿ocultar en la alfa o rediseñar de cero? | S60 | **tomada** (dueño, 2026-12-06): mantener y mejorar visualmente |
+| Clanes sin 2vs2, chat, menú de Fantasmas y menú de Replays | S60 | **tomada** (dueño, 2026-12-06): quitar los cuatro al 100 % del cliente (highlights tipo Kadane solo como nota futura) |
+| Equipo unificado Historia + Élite | S58 | **tomada** (dueño, 2026-12-06): Opción A (sin heridas, cansancio ni muertes; balance de ítems pertinentes) |
+| Matchmaking único (tope 90 s) | S59 | **tomada** (dueño, 2026-12-06): buscar humano 20 s → 200 coaches IA + encuentros NPC-lore por hitos sin repetirse al superarlos |
 
 ## Convención
 
