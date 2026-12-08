@@ -261,3 +261,17 @@ es/en/fr (`~/codigo/capturas/s51/invitado/`).
   (Edit game → Visibility → Public); luego, `ITCH` y desplegar (la sesión
   de wrangler se renueva con su `refresh_token`; subida por la API, como el
   2026-11-16).)
+
+## Retirada (2026-12-08, dueño: «tira la web y el VPS, quita el itch.io»)
+
+- **Cloudflare:** borrados el dominio `alfa-pippop.covaga.dev` y el Worker
+  `alfa-pippop` (el código sigue en `server/deploy/cloudflare/`).
+- **oracle-2:** quitados los contenedores `deploy-arena-1*` y la pila
+  `pippop-arena` (server, postgres, redis; `arena.pippop.shop`); su crontab
+  (copia en `~/crontab.bak-2026-12-08`); Caddy parado y deshabilitado (solo
+  servía Pippop; copia en `/etc/caddy/Caddyfile.bak-2026-12-08`). Los datos
+  se quedan en disco (volúmenes `deploy_arena-state`, `pippop-arena_*`,
+  `ops_*`; `~/arena-s*`, `/opt/pippop-arena`, `/srv/pippop-demo`). El VPS
+  sigue encendido: también tiene API, contentbot, vipfunnel y cloudflared.
+- **itch.io:** la API de itch no borra páginas; queda para el dueño
+  (Dashboard → Pippop Arena → Edit game → Delete, o Visibility → Draft).
